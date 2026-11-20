@@ -1,0 +1,60 @@
+/*
+ * Только для локального превью.
+ * Повторяет нужную часть базы шаблона fresh-house (zettahome.ru): шрифт, сброс, .container и брейкпоинты.
+ * На сайт этот файл НЕ переносится.
+ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+/* reset.css шаблона (сокращённо) */
+html, body, div, span, h1, h2, h3, h4, p, a, img, strong, dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend, figure, figcaption, section, summary, details {
+	margin: 0; padding: 0; border: 0; font: inherit; vertical-align: baseline;
+}
+ol, ul { list-style: none; }
+
+/* styles.css + template_styles.css шаблона — глобальные правила, которые попадут на главную */
+body {
+	background: #fff;
+	color: #1A1A1A;
+	font: 16px / 26px 'Inter', Arial, sans-serif;
+	letter-spacing: -0.5px;
+	min-width: 360px;
+}
+h1, h2, h3, h4, h5, h6 { color: #1A1A1A; }
+strong, b { font-weight: 700; }
+h1 { font-weight: 700; font-size: 30px; line-height: 36px; margin: 31px 0 23px; }
+h2 { font-weight: 700; font-size: 32px; line-height: 36px; margin: 31px 0 23px; }
+h3 { font-weight: 700; font-size: 16px; line-height: 24px; margin: 33px 0 25px; }
+p { margin-bottom: 13px; }
+ul, ol { padding: 0; margin: 26px 0 36px; }
+ul > li:first-of-type { margin-top: 0; }
+ul > li { margin: 8px 0 0 24px; list-style-type: disc; position: relative; }
+ol > li:first-of-type { margin-top: 0; }
+ol > li { margin: 8px 0 0 24px; list-style-type: decimal; position: relative; }
+h1, h2, h3, h4, h5, h6, p, ul, ol, li {
+	&:first-child { margin-top: 0; }
+	&:last-child { margin-bottom: 0; }
+}
+a { text-decoration: none; color: inherit; }
+a:not(.btn) { transition: color .3s ease; }
+a:not(.btn):hover { color: #FF6B35; }
+
+.container {
+	margin: 0 auto;
+	max-width: 1504px;
+	padding-left: 32px;
+	padding-right: 32px;
+}
+
+@media (max-width: 1023px) {
+	.container { padding-left: 20px; padding-right: 20px; }
+}
+
+/* В превью нет хэдера сайта — липкие метки глав v2 прижимаем ближе к верху */
+body .home { --home-sticky-top: 16px; }
+
+@media (max-width: 767px) {
+	.container { padding-left: 16px; padding-right: 16px; }
+}
