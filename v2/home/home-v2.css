@@ -1,0 +1,1405 @@
+/* =========================================================================
+   ZETTA HOME — главная, версия 2.
+   Подключается ПОСЛЕ home.css: только новые блоки и точечные переопределения.
+   ========================================================================= */
+
+/* ---------- Хиро: высота фото на 100px меньше, чем в v1 ---------- */
+
+.home-hero__media { height: 620px; }
+@media (max-width: 1439px) {
+	.home-hero__media { height: 540px; }
+}
+@media (max-width: 1023px) {
+	.home-hero__media { height: auto; min-height: 540px; }
+}
+@media (max-width: 767px) {
+	.home-hero__media { min-height: 0; }
+}
+
+/* ---------- Хиро: постановка появления при загрузке (CSS, один раз за загрузку; темп ×0.7) ----------
+   fill-mode: backwards — до старта элемент скрыт, после окончания стили снимаются (без filter/transform). */
+
+@keyframes home-intro-text {
+	from { opacity: 0; transform: translate3d(0, 32px, 0); filter: blur(14px); }
+	to   { opacity: 1; transform: none; filter: none; }
+}
+@keyframes home-intro-soft {
+	from { opacity: 0; transform: translate3d(0, 16px, 0); filter: blur(8px); }
+	to   { opacity: 1; transform: none; filter: none; }
+}
+@keyframes home-intro-media {
+	from { opacity: 0; transform: translate3d(0, 40px, 0); filter: blur(12px); }
+	to   { opacity: 1; transform: none; filter: none; }
+}
+@keyframes home-intro-zoom {
+	from { transform: scale(1.08); }
+	to   { transform: none; }
+}
+@keyframes home-intro-pill {
+	from { opacity: 0; transform: translate3d(0, 12px, 0) scale(.96); filter: blur(8px); }
+	to   { opacity: 1; transform: none; filter: none; }
+}
+@keyframes home-intro-step {
+	from { opacity: 0; transform: translate3d(0, 14px, 0); filter: blur(6px); }
+	to   { opacity: 1; transform: none; filter: none; }
+}
+
+.home-hero--intro .home-hero__line {
+	display: inline-block;
+	animation: home-intro-text .77s cubic-bezier(.22, 1, .36, 1) backwards;
+}
+.home-hero--intro .home-hero__line:nth-of-type(2) { animation-delay: .084s; }
+
+.home-hero--intro .home-hero__aside > p { animation: home-intro-soft .63s cubic-bezier(.22, 1, .36, 1) .21s backwards; }
+.home-hero--intro .home-hero__aside > .home-btns { animation: home-intro-soft .63s cubic-bezier(.22, 1, .36, 1) .294s backwards; }
+
+.home-hero--intro .home-hero__media { animation: home-intro-media .91s cubic-bezier(.22, 1, .36, 1) .14s backwards; }
+.home-hero--intro .home-hero__img { animation: home-intro-zoom 1.4s cubic-bezier(.22, 1, .36, 1) .14s backwards; }
+
+/* кнопка видео — после фото */
+.home-hero--intro .home-video-pill { animation: home-intro-pill .56s cubic-bezier(.22, 1, .36, 1) .63s backwards; }
+
+/* якорные ссылки — каскадом, в конце CTA */
+.home-hero--intro .home-hero__step { animation: home-intro-step .56s cubic-bezier(.22, 1, .36, 1) backwards; }
+.home-hero--intro .home-hero__step:nth-child(1) { animation-delay: .7s; }
+.home-hero--intro .home-hero__step:nth-child(2) { animation-delay: .763s; }
+.home-hero--intro .home-hero__step:nth-child(3) { animation-delay: .826s; }
+.home-hero--intro .home-hero__step:nth-child(4) { animation-delay: .889s; }
+.home-hero--intro .home-hero__cta { animation: home-intro-step .56s cubic-bezier(.22, 1, .36, 1) .952s backwards; }
+/* градиент под ссылками проявляется вместе с ними, чтобы не висела тёмная полоса */
+.home-hero--intro .home-hero__bottom::before { animation: home-fade .7s cubic-bezier(.22, 1, .36, 1) .56s backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+	.home-hero--intro .home-hero__line,
+	.home-hero--intro .home-hero__aside > *,
+	.home-hero--intro .home-hero__media,
+	.home-hero--intro .home-hero__img,
+	.home-hero--intro .home-video-pill,
+	.home-hero--intro .home-hero__step,
+	.home-hero--intro .home-hero__cta,
+	.home-hero--intro .home-hero__bottom::before { animation: none; }
+}
+
+/* ---------- Хиро: кнопка видео — стеклянная пилюля с play ---------- */
+
+.home-video-pill {
+	--home-a: var(--home-text-invert);
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+	padding: 6px 22px 6px 6px;
+	border: 1px solid rgba(255, 255, 255, .22);
+	border-radius: 999px;
+	background: rgba(22, 24, 28, .42);
+	-webkit-backdrop-filter: blur(16px) saturate(1.5);
+	backdrop-filter: blur(16px) saturate(1.5);
+	box-shadow: 0 4px 20px rgba(0, 0, 0, .18);
+	font-size: 16px;
+	line-height: 24px;
+	font-weight: 500;
+	text-decoration: none;
+	transition: background-color .3s cubic-bezier(.32, .72, 0, 1);
+}
+.home-video-pill__icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+	transition: transform .4s cubic-bezier(.32, .72, 0, 1);
+}
+.home-video-pill__icon img { margin-left: 2px; } /* оптическая центровка треугольника */
+.home-video-pill:hover { background: rgba(22, 24, 28, .58); }
+.home-video-pill:hover .home-video-pill__icon { transform: scale(1.08); }
+.home-video-pill:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+@media (max-width: 767px) {
+	.home-video-pill { gap: 10px; padding: 4px 18px 4px 4px; font-size: 14px; line-height: 20px; }
+	.home-video-pill__icon { width: 36px; height: 36px; }
+}
+
+/* ---------- Хиро: ховер якорных ссылок ----------
+   Светлый оттенок акцента: чистый #e84330 на тёмном градиенте даёт ~3.7:1, #ff7b66 — ~6:1. */
+
+.home-hero__step-link { --home-step-hover: #ff7b66; }
+.home-hero__step-title { transition: color .35s cubic-bezier(.32, .72, 0, 1); }
+/* стрелка — иконка из макета как маска, цвет берёт у текста */
+.home-hero__step-icon {
+	flex: none;
+	width: 20px;
+	height: 20px;
+	background: currentColor;
+	opacity: .6;
+	-webkit-mask: url(icons/arrow-circle-down.svg) center / 20px 20px no-repeat;
+	mask: url(icons/arrow-circle-down.svg) center / 20px 20px no-repeat;
+	transition: transform .45s cubic-bezier(.32, .72, 0, 1), opacity .35s;
+}
+.home-hero__step-text { transition: color .35s cubic-bezier(.32, .72, 0, 1); }
+
+.home-hero__step-link:hover .home-hero__step-title,
+.home-hero__step-link:focus-visible .home-hero__step-title { color: var(--home-step-hover); }
+.home-hero__step-link:hover .home-hero__step-icon,
+.home-hero__step-link:focus-visible .home-hero__step-icon { opacity: 1; transform: translateY(3px); }
+.home-hero__step-link:hover .home-hero__step-text,
+.home-hero__step-link:focus-visible .home-hero__step-text { color: #fff; }
+.home-hero__step-link:focus-visible { outline: 2px solid var(--home-step-hover); outline-offset: 6px; border-radius: 4px; }
+
+/* ---------- Хиро: читаемость шагов поверх фото ---------- */
+
+/* Дополнительное мягкое затемнение под шагами — поверх PNG-градиента из макета */
+.home-hero__bottom::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(to top, rgba(12, 14, 18, .5) 0%, rgba(12, 14, 18, .22) 55%, rgba(12, 14, 18, 0) 100%);
+	pointer-events: none;
+}
+.home-hero__steps,
+.home-hero__cta { position: relative; }
+.home-hero__step-text {
+	opacity: 1;
+	color: rgba(242, 243, 245, .8);
+	text-shadow: 0 1px 2px rgba(0, 0, 0, .25);
+}
+.home-hero__step-title { text-shadow: 0 1px 2px rgba(0, 0, 0, .2); }
+
+/* ---------- Появление крупных блоков при прокрутке (home-reveal.js) ----------
+   Классы ставит JS, без JS всё видно сразу. После анимации классы снимаются. */
+
+.home-reveal {
+	opacity: 0;
+	transform: translate3d(0, 24px, 0);
+	filter: blur(8px);
+	transition:
+		opacity .9s cubic-bezier(.22, 1, .36, 1),
+		transform 1.1s cubic-bezier(.22, 1, .36, 1),
+		filter .9s cubic-bezier(.22, 1, .36, 1);
+	will-change: opacity, transform, filter;
+}
+.home-reveal.is-revealed {
+	opacity: 1;
+	transform: none;
+	filter: blur(0);
+}
+
+/* ---------- «С чего начнём?»: анимация раскрытия (Apple-like) ----------
+   Высоту анимирует home.js (FLIP), здесь — фон и каскадное появление контента. */
+
+[data-home-tabs-animate] .home-start__card {
+	transition: background-color .5s cubic-bezier(.32, .72, 0, 1), border-color .5s cubic-bezier(.32, .72, 0, 1);
+}
+.home-start__card.is-animating { overflow: hidden; }
+
+@keyframes home-reveal {
+	from { opacity: 0; transform: translateY(10px); }
+	to   { opacity: 1; transform: none; }
+}
+@keyframes home-fade {
+	from { opacity: 0; }
+	to   { opacity: 1; }
+}
+.home-start__card.is-revealing .home-start__body > * {
+	animation: home-reveal .6s cubic-bezier(.32, .72, 0, 1) both;
+}
+.home-start__card.is-revealing .home-start__body > :nth-child(1) { animation-delay: .08s; }
+.home-start__card.is-revealing .home-start__body > :nth-child(2) { animation-delay: .16s; }
+.home-start__card.is-collapsing .home-start__more {
+	animation: home-fade .5s cubic-bezier(.32, .72, 0, 1) .12s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.home-start__card.is-revealing .home-start__body > *,
+	.home-start__card.is-collapsing .home-start__more { animation: none; }
+}
+
+/* ---------- Главы страницы: липкая метка-«пилюля» ----------
+   .home-chapter — обёртка всей главы (метка + её секции).
+   Метка липнет к верху экрана, пока видна её глава, и уезжает вместе
+   с концом главы — следующая глава приносит свою метку. */
+
+.home {
+	/* Отступ липкой метки от верха экрана: высота липкого хэдера шаблона (81px) + 16px */
+	--home-sticky-top: 97px;
+}
+.home-chapter--spaced { padding-top: var(--home-section); }
+.home-chapter--gray { background: var(--home-bg-gray); }
+.home-chapter__sticky {
+	position: sticky;
+	top: var(--home-sticky-top);
+	z-index: 20;
+	padding-bottom: 40px;
+	pointer-events: none; /* прозрачная зона под меткой не перекрывает клики по контенту */
+	scroll-margin-top: var(--home-sticky-top);
+}
+.home-chapter__bar {
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+	padding: 5px 19px 5px 5px; /* −1px под рамку */
+	border: 1px solid rgba(5, 34, 91, .1);
+	border-radius: 999px;
+	background: rgba(255, 255, 255, .82);
+	-webkit-backdrop-filter: blur(12px) saturate(1.6);
+	backdrop-filter: blur(12px) saturate(1.6);
+	box-shadow: 0 1px 2px rgba(5, 30, 80, .06), 0 2px 8px rgba(5, 30, 80, .06);
+	pointer-events: auto;
+}
+.home-chapter__num {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	background: var(--home-accent);
+	color: var(--home-accent-invert);
+	font-size: 14px;
+	line-height: 16px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+.home-chapter__name {
+	font-size: 18px;
+	line-height: 24px;
+	font-weight: 500;
+	letter-spacing: -0.2px;
+}
+
+/* Номер шага — на одной линии с заголовком, а не с подписью главы над ним
+   (подпись 16px + зазор 12px − 8px = 20px) */
+.home-how .home-steps__num { margin-top: 20px; }
+
+/* Подпись главы над шагом «Как это работает» */
+.home-steps__chapter {
+	margin-bottom: -8px;
+	font-size: 12px;
+	line-height: 16px;
+	font-weight: 500;
+	text-transform: uppercase;
+	color: var(--home-accent);
+}
+
+/* ЛК: верхняя линия больше не нужна — главу отмечает метка */
+.home-manage--v2 .home-manage__inner {
+	padding-top: 0;
+	border-top: 0;
+}
+
+/* ---------- Единая CTA-плашка ---------- */
+
+.home-plaque {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	gap: 24px var(--home-gap);
+	padding: 48px;
+	border-radius: var(--home-radius);
+	background: var(--home-bg-gray);
+}
+.home-plaque__title {
+	grid-column: 1 / span 5;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+.home-plaque__body {
+	grid-column: 7 / span 6;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 24px;
+}
+
+/* ---------- Запись в Центр: контакты + большая карта ---------- */
+
+.home-visit .home-visit__main { grid-column: 1 / span 4; } /* под «До визита» */
+/* кнопка маршрута — сразу под контактами */
+.home-visit .home-visit__route { margin-top: -8px; }
+.home-visit .home-place__info { width: 100%; }
+.home-place__info > div {
+	display: grid;
+	grid-template-columns: 140px minmax(0, 1fr);
+	gap: 16px;
+	padding: 14px 0;
+	border-top: 1px solid var(--home-border-weak);
+}
+.home-place__info > div:first-child { border-top: 0; padding-top: 0; }
+.home-place__info > div:last-child { padding-bottom: 0; }
+.home-place__info dt {
+	font-size: 16px;
+	line-height: 24px;
+	color: var(--home-text-medium);
+}
+.home-place__info dd {
+	font-size: 16px;
+	line-height: 24px;
+}
+.home-place__phone {
+	--home-a: var(--home-text-strong);
+	font-weight: 600;
+	text-decoration: none;
+}
+.home-place__map {
+	position: relative;
+	grid-column: 5 / span 8; /* начинается вровень с колонкой «В Центре» */
+	align-self: stretch;
+	min-height: 360px;
+	border-radius: var(--home-radius);
+	overflow: hidden;
+	background: #e8eaee; /* тон светлой карты — заглушка до загрузки */
+	isolation: isolate;
+}
+/* через родителя: maplibre-gl.css (грузится позже) ставит .maplibregl-map { position: relative } */
+.home-place__map .home-place__canvas {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	transition: opacity .6s cubic-bezier(.32, .72, 0, 1);
+}
+.home-place__canvas.is-ready { opacity: 1; }
+
+/* Кнопка маршрута поверх карты */
+.home-place__route {
+	position: absolute;
+	z-index: 2;
+	left: 20px;
+	bottom: 20px;
+	box-shadow: 0 2px 8px rgba(5, 30, 80, .18);
+}
+
+/* ---------- Тёмная тема карты: data-theme="dark" на .home-place__map ---------- */
+
+.home-place__map[data-theme="dark"] { background: #16181c; }
+/* светлая кнопка маршрута — тёмная потерялась бы на тёмной карте */
+.home-place__map[data-theme="dark"] .home-place__route {
+	--home-a: var(--home-text-strong);
+	background: var(--home-text-invert);
+	box-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+}
+.home-place__map[data-theme="dark"] .home-place__route:hover { background: #fff; }
+.home-place__map[data-theme="dark"] .maplibregl-ctrl-group {
+	background: #2c2f35;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+}
+.home-place__map[data-theme="dark"] .maplibregl-ctrl-group button + button { border-top-color: rgba(242, 243, 245, .12); }
+.home-place__map[data-theme="dark"] .maplibregl-ctrl-group button:hover { background-color: rgba(242, 243, 245, .08); }
+.home-place__map[data-theme="dark"] .maplibregl-ctrl-icon { filter: invert(1) brightness(1.2); }
+.home-place__map[data-theme="dark"] .maplibregl-ctrl-attrib {
+	background: rgba(22, 24, 28, .75);
+	color: rgba(242, 243, 245, .55);
+}
+.home-place__map[data-theme="dark"] .maplibregl-ctrl-attrib a { --home-a: rgba(242, 243, 245, .55); }
+/* белая обводка метки → тёмная, чтобы метка не «светилась» кольцом */
+.home-place__map[data-theme="dark"] .home-map-pin {
+	border-color: #16181c;
+	box-shadow: 0 0 0 1px rgba(242, 243, 245, .25), 0 2px 8px rgba(0, 0, 0, .5);
+}
+
+/* Метка с логотипом */
+.home-map-marker {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+}
+.home-map-marker__badge {
+	position: relative;
+	display: flex;
+	padding: 10px 12px;
+	border-radius: 10px;
+	background: #16181c;
+	box-shadow: 0 0 0 1px rgba(242, 243, 245, .14), 0 6px 18px rgba(0, 0, 0, .45);
+}
+/* маленький «хвостик» к точке */
+.home-map-marker__badge::after {
+	content: '';
+	position: absolute;
+	left: 50%;
+	bottom: -5px;
+	width: 10px;
+	height: 10px;
+	background: #16181c;
+	box-shadow: 1px 1px 0 0 rgba(242, 243, 245, .14);
+	transform: translateX(-50%) rotate(45deg);
+}
+.home-map-marker__badge img {
+	display: block;
+	width: 120px;
+	height: auto;
+}
+
+/* Метка */
+.home-map-pin {
+	display: block;
+	position: relative;
+	width: 22px;
+	height: 22px;
+	border: 4px solid #fff;
+	border-radius: 50%;
+	background: var(--home-accent, #e84330);
+	box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+}
+.home-map-pin::after {
+	content: '';
+	position: absolute;
+	inset: -12px;
+	border-radius: 50%;
+	background: rgba(232, 67, 48, .25);
+	animation: home-pin-pulse 2.4s cubic-bezier(.32, .72, 0, 1) infinite;
+	z-index: -1;
+}
+@keyframes home-pin-pulse {
+	0%   { transform: scale(.4); opacity: 1; }
+	100% { transform: scale(1.4); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.home-map-pin::after { animation: none; opacity: .5; }
+}
+
+/* Элементы MapLibre в стиле сайта */
+.home-place__map .maplibregl-ctrl-group {
+	border-radius: 10px;
+	box-shadow: 0 1px 2px rgba(5, 30, 80, .06), 0 4px 16px rgba(5, 30, 80, .08);
+}
+.home-place__map .maplibregl-ctrl-top-right { top: 12px; right: 12px; }
+.home-place__map .maplibregl-ctrl-top-right .maplibregl-ctrl { margin: 0; }
+.home-place__map .maplibregl-ctrl-attrib {
+	margin: 0;
+	padding: 2px 8px;
+	border-top-left-radius: 8px;
+	background: rgba(255, 255, 255, .75);
+	font: 11px/16px 'Inter', Arial, sans-serif;
+	color: var(--home-text-medium);
+}
+.home-place__map .maplibregl-ctrl-attrib a { --home-a: var(--home-text-medium); }
+.home-place__map .maplibregl-cooperative-gesture-screen {
+	font: 500 16px/24px 'Inter', Arial, sans-serif;
+	background: rgba(22, 24, 28, .55);
+}
+
+/* ---------- Плашка «ЦПР»: светлый акцент, чтобы не путалась с тёмной кнопкой ---------- */
+
+.home-auction__badge {
+	background: rgba(232, 67, 48, .1);
+	color: var(--home-accent-strong);
+}
+
+/* ---------- О компании: отступ перед кнопкой (после удаления блока «Дизайн-студия») ---------- */
+
+.home-about__text > .home-btn { margin-top: 32px; }
+
+/* ---------- Центр: запись в шапке секции и путь визита ---------- */
+
+.home-center__aside {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 24px;
+}
+/* «До визита / В Центре / После визита» вместо номеров */
+.home-center__step .home-center__stage {
+	margin-bottom: 12px;
+	color: var(--home-accent);
+}
+
+/* ---------- Подборка: товары под фото — кнопки; ховер — белая подложка, выбранный — белая карточка с акцентной рамкой ----------
+   Отступ 8px заложен всегда (компенсирован отрицательным margin), поэтому при выделении ничего не сдвигается. */
+
+.home-picks__list .home-mini {
+	width: calc(100% + 16px);
+	margin: -8px;
+	padding: 8px;
+	border: 0;
+	border-radius: var(--home-radius);
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+	transition: background-color .35s cubic-bezier(.32, .72, 0, 1), box-shadow .35s cubic-bezier(.32, .72, 0, 1);
+}
+.home-picks__list .home-mini:hover { background: #fff; }
+/* выбранный — белая карточка с акцентной рамкой (внутренняя тень вместо border — без сдвигов) */
+.home-picks__list .home-mini.is-active {
+	background: #fff;
+	box-shadow: inset 0 0 0 2px var(--home-accent);
+}
+.home-picks__list .home-mini:focus-visible { outline: 2px solid var(--home-accent); outline-offset: 2px; }
+
+/* ---------- Ремонт: сравнение и аукцион ----------
+   Сетка строк: подпись 1–2, «Самостоятельно» 3–7, «С ZETTA HOME» 8–12.
+   Строки разделены зазором 8px. «Самостоятельно» — прозрачные блоки с лёгкой обводкой,
+   «С ZETTA HOME» — карточки в цвет темы со светлым текстом. */
+
+.home-vs {
+	grid-column: 1 / -1;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin-bottom: 64px;
+}
+.home-vs__row {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	column-gap: var(--home-gap);
+}
+.home-vs__label { grid-column: 1 / span 2; padding-top: 17px; color: var(--home-text-medium); } /* вровень с первой строкой ячеек */
+.home-vs__self { grid-column: 3 / span 5; }
+.home-vs__zetta { grid-column: 8 / span 5; }
+
+.home-vs__self,
+.home-vs__zetta {
+	padding: 16px 20px;
+	border-radius: 16px;
+}
+.home-vs__self {
+	border: 1px solid var(--home-border-weak);
+	color: var(--home-text-medium);
+}
+.home-vs__zetta {
+	border: 1px solid transparent; /* та же высота, что у блоков с обводкой */
+	background: var(--home-accent);
+	color: var(--home-accent-invert);
+}
+.home-vs__zetta .home-accent { color: var(--home-accent-invert); }
+
+/* шапка: «Самостоятельно» без обводки, «С ZETTA HOME» — такая же карточка */
+.home-vs__row--head .home-vs__self,
+.home-vs__row--head .home-vs__zetta {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+.home-vs__row--head .home-vs__self { border-color: transparent; }
+.home-vs__row--head .home-vs__self .home-h3 { color: var(--home-text-strong); }
+/* заголовок ZETTA — без фона, как «Самостоятельно»; вместо текста логотип */
+.home-vs__row--head .home-vs__zetta {
+	border-color: transparent;
+	background: transparent;
+}
+.home-vs__row--head .home-vs__zetta .home-text-sm { color: var(--home-accent); }
+.home-vs__logo {
+	display: block;
+	width: 166px; /* высота ~28px — по строке заголовка 32px */
+	height: auto;
+	margin: 2px 0;
+}
+
+/* Аукцион по сетке таблицы: надзаголовок 1–2, текст 3–7, пример 8–12 (под колонкой ZETTA) */
+.home-auction__eyebrow { grid-column: 1 / span 2; padding-top: 8px; }
+.home-auction--v2 { grid-column: 3 / span 5; padding-right: 16px; }
+.home-offers--v2 {
+	grid-column: 8 / span 5;
+	align-self: start;
+	gap: 12px;
+	padding: 24px;
+	border-radius: var(--home-radius);
+	background: var(--home-surface-island);
+}
+.home-offers--v2 .home-offer {
+	padding: 12px 16px;
+	background: var(--home-bg-gray);
+}
+
+/* ---------- Личный кабинет: тёмная секция-витрина + живой макет ---------- */
+
+.home-chapter--dark,
+.home-manage--dark { background: var(--home-surface-secondary); }
+.home-chapter--dark .home-chapter__bar {
+	border-color: rgba(255, 255, 255, .14);
+	background: rgba(255, 255, 255, .08);
+	color: var(--home-text-invert);
+	box-shadow: none;
+}
+.home-manage--dark { color: var(--home-text-invert); }
+.home-manage--dark .home-manage__text .home-eyebrow,
+.home-manage--dark .home-manage__text .home-muted,
+.home-manage--dark .home-manage__demo > figcaption { color: rgba(242, 243, 245, .6); }
+.home-manage--dark .home-manage__demo { grid-column: 7 / span 6; }
+/* больше воздуха в списке преимуществ под заголовком */
+.home-manage--dark .home-features { gap: 28px; }
+.home-manage--dark .home-features li { gap: 6px; }
+
+/* иконки пунктов (Figma: Calendar / FolderOpen / CloudCheck) — маской, цвет из CSS */
+.home-features .home-features__item {
+	display: grid;
+	grid-template-columns: 24px minmax(0, 1fr);
+	column-gap: 16px;
+	align-items: start;
+}
+.home-features__text {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+.home-features__icon {
+	width: 24px;
+	height: 24px;
+	background: currentColor;
+	-webkit-mask-position: center;
+	mask-position: center;
+	-webkit-mask-size: 24px 24px;
+	mask-size: 24px 24px;
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+}
+.home-features__icon--calendar { -webkit-mask-image: url(icons/calendar.svg); mask-image: url(icons/calendar.svg); }
+.home-features__icon--folder-open { -webkit-mask-image: url(icons/folder-open.svg); mask-image: url(icons/folder-open.svg); }
+.home-features__icon--cloud-check { -webkit-mask-image: url(icons/cloud-check.svg); mask-image: url(icons/cloud-check.svg); }
+.home-manage--dark .home-features__icon { color: rgba(242, 243, 245, .6); }
+/* белая карточка макета — свой тёмный текст, светлый цвет секции не наследуется */
+.home-manage--dark .home-lk { color: var(--home-text-strong); }
+
+/* вкладки — кнопки */
+.home-lk__tab {
+	border: 0;
+	border-bottom: 2px solid transparent;
+	background: none;
+	font: inherit;
+	font-size: 14px;
+	line-height: 20px;
+	cursor: pointer;
+	transition: color .3s cubic-bezier(.32, .72, 0, 1), border-color .3s cubic-bezier(.32, .72, 0, 1);
+}
+.home-lk__tab:hover { color: var(--home-text-strong); }
+.home-lk__tab.is-active:hover { color: var(--home-accent); }
+.home-lk__tab:focus-visible { outline: 2px solid var(--home-accent); outline-offset: -2px; border-radius: 4px; }
+.home-lk__panels { padding-top: 24px; }
+.home-lk__panel[hidden] { display: none; }
+
+/* этапы — статусные чипы: пройденные — серые с галочкой, текущий — в цвет бренда, будущие — контурные */
+.home-lk__stages {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+.home-lk__stage {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 12px;
+	border: 1px solid var(--home-border-default);
+	border-radius: 999px;
+	font-size: 13px;
+	line-height: 18px;
+	font-weight: 500;
+	color: var(--home-text-medium);
+	white-space: nowrap;
+}
+.home-lk__stage.is-done {
+	border-color: transparent;
+	background: var(--home-surface-neutral);
+	color: var(--home-text-strong);
+}
+.home-lk__check { flex: none; color: #16a34a; } /* text&icon/success */
+.home-lk__stage.is-current {
+	border-color: transparent;
+	background: var(--home-accent);
+	color: var(--home-accent-invert);
+}
+.home-lk__pulse {
+	position: relative;
+	flex: none;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: currentColor;
+}
+.home-lk__pulse::after {
+	content: '';
+	position: absolute;
+	inset: -4px;
+	border-radius: 50%;
+	background: currentColor;
+	opacity: .35;
+	animation: home-pin-pulse 2s cubic-bezier(.32, .72, 0, 1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+	.home-lk__pulse::after { animation: none; opacity: 0; }
+}
+
+.home-lk__message {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin-top: 28px; /* без разделителя — один отступ от чипов этапов */
+}
+.home-lk__photos {
+	display: grid;
+	grid-template-columns: repeat(2, 128px); /* две миниатюры, не на всю ширину */
+	gap: 8px;
+	margin-top: 12px;
+}
+.home-lk__photo {
+	aspect-ratio: 4 / 3;
+	border-radius: 8px;
+	overflow: hidden;
+	background: var(--home-bg-gray);
+}
+.home-lk__photo img { width: 100%; height: 100%; object-fit: cover; }
+
+/* списки документов и заказов */
+.home-lk__list li {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 12px 0;
+	border-top: 1px solid var(--home-border-weak);
+}
+.home-lk__list li:first-child { border-top: 0; padding-top: 0; }
+.home-lk__item-name {
+	flex: 1 1 0;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	font-size: 15px;
+	line-height: 22px;
+	color: var(--home-text-strong);
+}
+.home-lk__thumb {
+	flex: none;
+	width: 44px;
+	height: 44px;
+	padding: 4px;
+	border-radius: 8px;
+	background: var(--home-bg-gray);
+}
+.home-lk__thumb img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.home-lk__status {
+	flex: none;
+	padding: 4px 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	line-height: 16px;
+	font-weight: 500;
+	white-space: nowrap;
+}
+.home-lk__status.is-ok { background: #daf6e4; color: #16a34a; }      /* success: text&icon/success, …/success-invert */
+.home-lk__status.is-wait { background: rgba(232, 67, 48, .12); color: var(--home-accent-strong); }
+.home-lk__status.is-way { background: var(--home-surface-neutral); color: var(--home-text-strong); }
+
+/* ---------- Демо-окно аукциона: мягкая холодная тень на сером фоне ---------- */
+
+.home-offers--v2.home-window {
+	box-shadow: 0 1px 2px rgba(5, 30, 80, .06), 0 30px 60px -24px rgba(5, 30, 80, .28);
+}
+
+/* ---------- О компании: «лицо + рассказ» ---------- */
+
+/* больше воздуха на стыке с тёмной секцией ЛК: снизу у «Ремонта», сверху у «О компании» */
+.home-repair--v2 { padding-bottom: calc(var(--home-section) * 1.5); }
+.home-about--v2 { padding-top: calc(var(--home-section) * 1.5); }
+
+.home-about2__media { grid-column: 1 / span 5; }
+.home-about2__video {
+	position: relative;
+	display: block;
+	width: 100%;
+	aspect-ratio: 4 / 5;
+	padding: 0;
+	border: 0;
+	border-radius: var(--home-radius);
+	overflow: hidden;
+	background: #dfe2e7;
+	cursor: pointer;
+}
+.home-about2__img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: 50% 22%;
+	transition: transform .7s cubic-bezier(.32, .72, 0, 1);
+}
+.home-about2__overlay {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 120px 24px 24px;
+	background: linear-gradient(to bottom, rgba(12, 14, 18, 0), rgba(12, 14, 18, .65));
+	color: var(--home-text-invert);
+	text-align: left;
+}
+.home-about2__person {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+.home-about2__name { font-size: 20px; line-height: 28px; font-weight: 500; letter-spacing: -0.3px; }
+.home-about2__role { font-size: 14px; line-height: 20px; opacity: .75; }
+.home-about2__pill { flex: none; color: var(--home-text-invert); }
+@media (hover: hover) {
+	.home-about2__video:hover .home-about2__img { transform: scale(1.03); }
+	.home-about2__video:hover .home-video-pill { background: rgba(22, 24, 28, .58); }
+	.home-about2__video:hover .home-video-pill__icon { transform: scale(1.08); }
+}
+.home-about2__video:focus-visible { outline: 2px solid var(--home-accent); outline-offset: 3px; }
+
+.home-about2__content {
+	grid-column: 7 / span 6;
+	align-self: center;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 24px;
+}
+/* «25+»: тёмная крупная цифра, красный только «+», подпись обычным текстом рядом */
+.home-about2__fact {
+	display: flex;
+	align-items: center;
+	gap: 20px;
+	margin: 8px 0;
+}
+.home-about2__value {
+	font-size: 96px;
+	line-height: 96px;
+	letter-spacing: -0.045em;
+	color: var(--home-text-strong);
+}
+.home-about2__fact-text {
+	max-width: 240px;
+	font-size: 16px;
+	line-height: 24px;
+	color: var(--home-text-medium);
+}
+.home-about2__note { max-width: 520px; }
+
+
+/* ---------- Финальный CTA: однородный акцентный фон + точечная сетка под курсором ---------- */
+
+.home-final {
+	position: relative;
+	overflow: hidden;
+	padding: calc(var(--home-section) * 1.25) 0;
+	background: var(--home-accent);
+	color: var(--home-accent-invert);
+	isolation: isolate;
+}
+
+/* Точечная сетка (финальный CTA, тёмная глава ЛК): точки видны только вокруг курсора и к краю круга
+   полностью растворяются. Позиция — --gx/--gy на секции (home.js, data-home-dots). */
+@property --gx { syntax: '<percentage>'; inherits: true; initial-value: 72%; }
+@property --gy { syntax: '<percentage>'; inherits: true; initial-value: 40%; }
+[data-home-dots] {
+	--gx: 72%;
+	--gy: 40%;
+	--home-dots-color: #fff;
+	--home-dots-opacity: .9;
+	position: relative;
+	isolation: isolate;
+}
+.home-dots {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	background-image: radial-gradient(circle, var(--home-dots-color) 1.2px, transparent 1.6px);
+	background-size: 24px 24px;
+	background-position: center;
+	opacity: var(--home-dots-opacity);
+	-webkit-mask-image: radial-gradient(420px circle at var(--gx) var(--gy), #000, transparent 100%);
+	mask-image: radial-gradient(420px circle at var(--gx) var(--gy), #000, transparent 100%);
+	transition: opacity .6s cubic-bezier(.32, .72, 0, 1);
+}
+/* курсор вне секции — подсветка тише */
+[data-home-dots]:not(.is-pointer) .home-dots { opacity: calc(var(--home-dots-opacity) * .5); }
+/* на тёмном — сдержаннее */
+.home-chapter--dark[data-home-dots] { --home-dots-opacity: .45; --gy: 30%; }
+.home-chapter--dark[data-home-dots] .home-manage--dark { background: transparent; } /* фон — у главы, иначе секция перекроет сетку */
+
+.home-final__text {
+	grid-column: 1 / span 7;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 24px;
+}
+.home-final__text .home-eyebrow { color: rgba(255, 242, 237, .75); }
+.home-final__title {
+	font-size: 64px;
+	line-height: 68px;
+	font-weight: 400;
+	letter-spacing: -0.045em;
+	color: #fff;
+}
+.home-final__text > .home-text-md { max-width: 480px; color: rgba(255, 242, 237, .85); }
+
+.home-final__actions {
+	grid-column: 9 / span 4;
+	align-self: end;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+.home-final__btn {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 20px 24px;
+	border-radius: 8px;
+	font-size: 16px;
+	line-height: 24px;
+	font-weight: 500;
+	text-decoration: none;
+	transition: background-color .3s cubic-bezier(.32, .72, 0, 1), border-color .3s;
+}
+.home-final__btn svg { flex: none; transition: transform .4s cubic-bezier(.32, .72, 0, 1); }
+.home-final__btn:hover svg { transform: translate(2px, -2px); }
+.home-final__btn--primary { --home-a: var(--home-text-strong); background: #fff; }
+.home-final__btn--primary:hover { background: var(--home-accent-invert); }
+.home-final__btn--dark { --home-a: #fff; background: var(--home-surface-secondary); }
+.home-final__btn--dark:hover { background: #2a2d33; }
+.home-final__btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* без курсора (тач) — подсветка сетки медленно гуляет сама */
+@keyframes home-dots-walk {
+	0%   { --gx: 20%; --gy: 30%; }
+	50%  { --gx: 80%; --gy: 60%; }
+	100% { --gx: 45%; --gy: 85%; }
+}
+@media (hover: none) {
+	[data-home-dots] { animation: home-dots-walk 14s ease-in-out infinite alternate; }
+}
+@media (prefers-reduced-motion: reduce) {
+	[data-home-dots] { animation: none; }
+}
+
+/* ---------- FAQ: аккордеон карточками, кнопка «+» → «×», плавное раскрытие (home.js, data-home-faq) ---------- */
+
+/* левая колонка залипает, пока прокручивается список */
+.home-faq--v2 .home-faq__intro {
+	position: sticky;
+	top: var(--home-sticky-top);
+	align-self: start;
+}
+.home-faq__phone {
+	--home-a: var(--home-text-strong);
+	font-weight: 500;
+	white-space: nowrap;
+	text-decoration: underline;
+	text-decoration-color: rgba(22, 24, 28, .25);
+	text-underline-offset: 3px;
+	transition: text-decoration-color .3s;
+}
+.home-faq__phone:hover { text-decoration-color: currentColor; }
+
+.home-faq__list--v2 {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	border-radius: 0;
+	background: transparent;
+	overflow: visible;
+}
+.home-faq__list--v2 .home-faq__item {
+	border-bottom: 0;
+	border-radius: var(--home-radius);
+	background: var(--home-surface-island);
+	overflow: hidden;
+}
+.home-faq__list--v2 .home-faq__item summary {
+	padding: 20px 20px 20px 24px;
+	font-size: 18px;
+	line-height: 26px;
+	font-weight: 400;
+	letter-spacing: -0.2px;
+}
+.home-faq__list--v2 .home-faq__item summary:hover { background: transparent; }
+/* круглая кнопка: «+», при открытии поворачивается в «×» и становится красной */
+.home-faq__list--v2 .home-faq__item summary::after {
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	color: var(--home-text-strong);
+	background:
+		linear-gradient(currentColor, currentColor) center / 12px 2px no-repeat,
+		linear-gradient(currentColor, currentColor) center / 2px 12px no-repeat,
+		var(--home-surface-neutral);
+	transition: transform .45s cubic-bezier(.32, .72, 0, 1), background-color .3s, color .3s;
+}
+.home-faq__list--v2 .home-faq__item summary:hover::after { background-color: var(--home-surface-neutral-hover); }
+.home-faq__list--v2 .home-faq__item[open]:not(.is-closing) summary::after {
+	transform: rotate(45deg);
+	color: #fff;
+	background:
+		linear-gradient(currentColor, currentColor) center / 12px 2px no-repeat,
+		linear-gradient(currentColor, currentColor) center / 2px 12px no-repeat,
+		var(--home-accent);
+}
+.home-faq__list--v2 .home-faq__answer {
+	padding: 0 76px 24px 24px;
+	font-size: 16px;
+	line-height: 24px;
+}
+
+/* ---------- Галерея Центра: единая мозаика ---------- */
+
+.home-gallery {
+	grid-column: 1 / -1;
+	position: relative;
+}
+.home-gallery__track {
+	display: grid;
+	grid-template-columns: 2fr 1fr 1fr;
+	grid-template-rows: repeat(2, minmax(0, 1fr));
+	gap: 8px;
+	aspect-ratio: 3 / 1;
+}
+.home-gallery__item {
+	position: relative;
+	display: block;
+	min-height: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 4px;
+	overflow: hidden;
+	background: #dfe2e7;
+	cursor: zoom-in;
+}
+.home-gallery__item img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform .7s cubic-bezier(.32, .72, 0, 1);
+}
+@media (hover: hover) {
+	.home-gallery__item:hover img { transform: scale(1.03); }
+}
+.home-gallery__item:focus-visible { outline: 2px solid var(--home-accent); outline-offset: 2px; }
+/* Скругление 16px — только по внешним углам мозаики */
+.home-gallery__item--main {
+	grid-row: 1 / span 2;
+	border-top-left-radius: var(--home-radius);
+	border-bottom-left-radius: var(--home-radius);
+}
+.home-gallery__item:nth-child(3) { border-top-right-radius: var(--home-radius); }
+.home-gallery__item:nth-child(5) { border-bottom-right-radius: var(--home-radius); }
+
+/* Стеклянная пилюля «Все фото» — в стиле меток глав */
+.home-gallery__all {
+	position: absolute;
+	z-index: 2;
+	right: 16px;
+	bottom: 16px;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 9px 16px;
+	border: 1px solid rgba(242, 243, 245, .14);
+	border-radius: 999px;
+	/* тёмное стекло — контрастно и на светлых, и на пёстрых фото */
+	background: rgba(22, 24, 28, .78);
+	-webkit-backdrop-filter: blur(12px) saturate(1.4);
+	backdrop-filter: blur(12px) saturate(1.4);
+	box-shadow: 0 2px 10px rgba(0, 0, 0, .25);
+	color: var(--home-text-invert);
+	font-size: 14px;
+	line-height: 20px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: background-color .2s;
+}
+.home-gallery__all:hover { background: rgba(22, 24, 28, .92); }
+.home-gallery__all:focus-visible { outline: 2px solid var(--home-accent); outline-offset: 2px; }
+
+/* Счётчик — только в мобильной ленте */
+.home-gallery__counter {
+	position: absolute;
+	z-index: 2;
+	top: 12px;
+	left: 12px;
+	display: none;
+	padding: 4px 10px;
+	border-radius: 999px;
+	background: rgba(22, 24, 28, .55);
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+	color: var(--home-text-invert);
+	font-size: 12px;
+	line-height: 16px;
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Категории: обёртка (карусель на мобильном) ---------- */
+
+.home-furnish__list { display: contents; }
+
+/* ---------- Категории, вариант C: интро + «Мебель» в первом ряду, три карточки во втором ---------- */
+
+.home-furnish--v2 .home-grid { row-gap: 48px; }
+/* следующая секция (Центр) тоже белая — увеличенный отступ разделяет их без смены фона */
+.home-furnish--v2 { padding-bottom: calc(var(--home-section) * 1.5); }
+.home-furnish__intro {
+	grid-column: 1 / span 4;
+	grid-row: 1;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 32px;
+	padding-bottom: 72px; /* кнопка — по нижнему краю фото «Мебели» (под фото ~72px подписи) */
+}
+.home-furnish__cta {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 24px;
+}
+.home-furnish--v2 .home-furnish__item--1 { grid-column: 5 / span 8; grid-row: 1; }
+.home-furnish--v2 .home-furnish__item--2 { grid-column: 1 / span 4; grid-row: 2; }
+.home-furnish--v2 .home-furnish__item--3 { grid-column: 5 / span 4; grid-row: 2; }
+.home-furnish--v2 .home-furnish__item--4 { grid-column: 9 / span 4; grid-row: 2; }
+.home-furnish--v2 .home-furnish__item--1 .home-category__media { height: 480px; }
+/* ховер категории: название — в цвет темы */
+.home-category__title { transition: color .35s cubic-bezier(.32, .72, 0, 1); }
+.home-category:hover .home-category__title,
+.home-category:focus-visible .home-category__title { color: var(--home-accent); }
+.home-furnish--v2 .home-category__media { height: 320px; }
+
+/* =========================================================================
+   АДАПТИВ
+   ========================================================================= */
+
+@media (max-width: 1023px) {
+	.home-gallery__track { aspect-ratio: 2 / 1; }
+
+	.home-vs__label { grid-column: 1 / -1; padding: 8px 0 8px; }
+	.home-vs__row--head .home-vs__label { display: none; }
+	.home-vs__self { grid-column: 1 / span 6; }
+	.home-vs__zetta { grid-column: 7 / span 6; }
+	.home-auction__eyebrow { grid-column: 1 / -1; padding: 0 0 12px; }
+	.home-auction--v2 { grid-column: 1 / span 6; padding-right: 0; }
+	.home-offers--v2 { grid-column: 7 / span 6; padding: 20px; }
+
+	.home-manage--dark .home-manage__demo { grid-column: 1 / -1; max-width: 640px; }
+
+	.home-about2__content { grid-column: 6 / span 7; }
+	.home-about2__value { font-size: 72px; line-height: 72px; }
+
+	.home-final__text { grid-column: 1 / -1; }
+	.home-final__actions { grid-column: 1 / span 7; margin-top: 40px; }
+	.home-final__title { font-size: 48px; line-height: 52px; }
+
+	.home-plaque { padding: 32px; }
+	.home-plaque__title,
+	.home-plaque__body { grid-column: 1 / -1; }
+
+	.home-visit .home-visit__main,
+	.home-place__map { grid-column: 1 / -1; }
+	.home-place__map { min-height: 360px; }
+
+	.home-furnish--v2 .home-grid { row-gap: 32px; }
+	.home-furnish__intro { grid-column: 1 / -1; padding-bottom: 0; justify-content: flex-start; gap: 24px; }
+	.home-furnish--v2 .home-furnish__item--1 { grid-column: 1 / -1; grid-row: 2; }
+	.home-furnish--v2 .home-furnish__item--2,
+	.home-furnish--v2 .home-furnish__item--3,
+	.home-furnish--v2 .home-furnish__item--4 { grid-row: 3; }
+	.home-furnish--v2 .home-furnish__item--1 .home-category__media { height: 400px; }
+	.home-furnish--v2 .home-category__media { height: 220px; }
+}
+
+@media (max-width: 767px) {
+	/* Хиро: на телефоне только названия шагов */
+	.home-hero__step-text { display: none; }
+	/* затемнение только снизу — фото видно больше */
+	.home-hero__media { min-height: 440px; }
+	.home-hero__bottom {
+		padding-top: 72px;
+		background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, .55) 55%, rgba(0, 0, 0, .7));
+	}
+	.home-hero__bottom::before { display: none; }
+	.home-hero__steps { gap: 12px; }
+	.home-hero__step { padding-right: 8px; }
+
+	.home-chapter__sticky { padding-bottom: 24px; }
+	.home-chapter__num { width: 32px; height: 32px; font-size: 13px; }
+	.home-chapter__name { font-size: 16px; }
+
+	.home-about__text > .home-btn { margin-top: 24px; }
+
+	.home-plaque { padding: 24px 20px; gap: 16px; }
+
+	.home-place__map { min-height: 320px; }
+	.home-place__route { left: 12px; bottom: 28px; } /* над подписью OSM */
+	.home-place__info > div { grid-template-columns: 110px minmax(0, 1fr); }
+
+	/* Сравнение: шапка скрыта, в каждой строке — подпись, «Самостоятельно», белая карточка ZETTA */
+	.home-vs { margin-bottom: 40px; }
+	.home-vs__row--head { display: none; }
+	.home-vs { gap: 16px; }
+	.home-vs__row { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+	.home-vs__label, .home-vs__self, .home-vs__zetta { grid-column: 1 / -1 !important; }
+	.home-vs__label { padding: 0 0 4px; font-weight: 500; color: var(--home-text-strong); }
+	.home-vs__self::before, .home-vs__zetta::before {
+		display: block;
+		margin-bottom: 2px;
+		font-size: 12px;
+		line-height: 16px;
+		font-weight: 500;
+		text-transform: uppercase;
+	}
+	.home-vs__self::before { content: 'Самостоятельно'; color: var(--home-text-weak); }
+	.home-vs__zetta::before { content: 'С ZETTA HOME'; color: var(--home-accent-invert); opacity: .8; }
+	.home-offers--v2 { padding: 16px; }
+
+	.home-lk__stage { padding: 5px 10px; font-size: 12px; }
+	.home-lk__photos { grid-template-columns: repeat(2, 112px); }
+
+
+	.home-about--v2 .home-grid { row-gap: 32px; }
+	.home-about2__overlay { padding: 96px 16px 16px; flex-wrap: wrap; }
+	.home-about2__value { font-size: 64px; line-height: 64px; }
+	.home-about2__fact { gap: 16px; margin: 0; }
+
+	.home-final__title { font-size: 36px; line-height: 40px; letter-spacing: -0.04em; }
+	.home-final__actions { margin-top: 32px; }
+	.home-final__btn { padding: 16px 20px; }
+
+	.home-faq--v2 .home-faq__intro { position: static; }
+	.home-faq__list--v2 .home-faq__item summary { padding: 16px 16px 16px 20px; font-size: 16px; line-height: 24px; }
+	.home-faq__list--v2 .home-faq__answer { padding: 0 20px 20px; }
+
+	/* Галерея Центра — лента со снапом, следующее фото видно краем */
+	.home-gallery__track {
+		display: flex;
+		gap: 8px;
+		aspect-ratio: auto;
+		margin: 0 -16px;
+		padding: 0 16px;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scroll-padding-left: 16px;
+		scrollbar-width: none;
+		-webkit-overflow-scrolling: touch;
+	}
+	.home-gallery__track::-webkit-scrollbar { display: none; }
+	.home-gallery__item,
+	.home-gallery__item--main,
+	.home-gallery__item:nth-child(n) {
+		flex: 0 0 85%;
+		aspect-ratio: 4 / 3;
+		border-radius: var(--home-radius);
+		scroll-snap-align: start;
+	}
+	.home-gallery__all { display: none; }
+	.home-gallery__counter { display: block; }
+
+	/* Категории — горизонтальная карусель со снапом */
+	.home-furnish__list {
+		display: flex;
+		gap: 12px;
+		margin: 0 -16px;
+		padding: 0 16px 4px;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scroll-padding-left: 16px;
+		scrollbar-width: none;
+		-webkit-overflow-scrolling: touch;
+	}
+	.home-furnish__list::-webkit-scrollbar { display: none; }
+	.home-furnish__list > .home-category {
+		flex: 0 0 78%;
+		scroll-snap-align: start;
+	}
+	.home-furnish--v2 .home-furnish__list .home-category__media { height: 240px; }
+}
+
+/* ---------- Карточки интерьеров: название окрашивается в цвет темы при наведении на карточку ---------- */
+.home-concept .home-concept__title a {
+	--home-a: var(--home-text-strong);
+	transition: color .3s cubic-bezier(.32, .72, 0, 1);
+}
+.home-concept:hover .home-concept__title a,
+.home-concept .home-concept__title a:focus-visible { --home-a: var(--home-accent); }
+
+/* ---------- Избранное (v2): сердце наполняется снизу вверх, пульс с кольцом, отклик карточки (home.js, data-home-fav) ---------- */
+.home-fav[data-home-fav] { overflow: visible; }
+.home-fav[data-home-fav] > img { position: relative; }
+/* красное сердце поверх контура: проявляется снизу вверх */
+.home-fav__fill {
+	position: absolute;
+	top: 14px;
+	left: 14px;
+	width: 20px;
+	height: 20px;
+	background: var(--home-accent);
+	-webkit-mask: url("icons/heart-solid.svg") center / contain no-repeat;
+	mask: url("icons/heart-solid.svg") center / contain no-repeat;
+	opacity: 0;
+	clip-path: inset(100% 0 0 0);
+	/* снятие: плавно гаснет, затем незаметно «опускается» обратно */
+	transition: opacity .3s ease-out, clip-path 0s .3s;
+	pointer-events: none;
+}
+.home-fav[aria-pressed="true"] .home-fav__fill {
+	opacity: 1;
+	clip-path: inset(0 0 0 0);
+	transition: opacity .1s, clip-path .5s cubic-bezier(.32, .72, 0, 1);
+}
+/* расходящееся кольцо */
+.home-fav__ring {
+	position: absolute;
+	inset: 0;
+	border: 2px solid var(--home-accent);
+	border-radius: 50%;
+	opacity: 0;
+	pointer-events: none;
+}
+.home-fav.is-pop { animation: home-fav-pop .55s cubic-bezier(.22, 1, .36, 1); }
+.home-fav.is-pop .home-fav__ring { animation: home-fav-ring .6s cubic-bezier(.22, 1, .36, 1); }
+@keyframes home-fav-pop {
+	0%   { transform: scale(1); }
+	25%  { transform: scale(.84); }
+	60%  { transform: scale(1.14); }
+	100% { transform: scale(1); }
+}
+@keyframes home-fav-ring {
+	0%   { opacity: .9; transform: scale(.9); }
+	100% { opacity: 0;  transform: scale(1.5); } /* не шире поля до края фото */
+}
+
+/* отклик карточки: фото коротко «вздыхает», от сердца (правый верхний угол) расходится круглая волна цвета темы */
+.home-concept__media::after {
+	content: '';
+	position: absolute;
+	z-index: 1;
+	top: 36px;                 /* центр волны — центр кнопки избранного */
+	left: calc(100% - 36px);
+	width: 260%;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	pointer-events: none;
+	background: radial-gradient(closest-side, rgba(232, 67, 48, 0) 58%, rgba(232, 67, 48, .42) 80%, rgba(232, 67, 48, .12) 92%, rgba(232, 67, 48, 0) 100%);
+	transform: translate(-50%, -50%) scale(0);
+	opacity: 0;
+}
+.home-concept.is-saved .home-concept__media { animation: home-fav-sigh .6s cubic-bezier(.32, .72, 0, 1); }
+.home-concept.is-saved .home-concept__media::after { animation: home-fav-glare .9s cubic-bezier(.22, 1, .36, 1) .05s; }
+@keyframes home-fav-sigh {
+	0%   { transform: scale(1); }
+	35%  { transform: scale(.975); }
+	100% { transform: scale(1); }
+}
+@keyframes home-fav-glare {
+	0%   { opacity: 1; transform: translate(-50%, -50%) scale(0); }
+	60%  { opacity: .9; }
+	100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+	.home-fav.is-pop, .home-fav.is-pop .home-fav__ring,
+	.home-concept.is-saved .home-concept__media, .home-concept.is-saved .home-concept__media::after { animation: none; }
+	.home-fav[aria-pressed="true"] .home-fav__fill { transition: opacity .2s; }
+}

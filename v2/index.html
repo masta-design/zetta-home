@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZETTA HOME — главная, версия 2 (в работе)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- На сайте Inter подключён в весах 400;500;700 — для макета нужен ещё 600 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<!-- preview.css только для локального просмотра: эмулирует базу шаблона fresh-house (.container, шрифт, сброс) -->
+<link rel="stylesheet" href="../preview/preview.css">
+<link rel="stylesheet" href="home/home.css">
+<!-- дополнения и переопределения поверх базового home.css -->
+<link rel="stylesheet" href="home/home-v2.css?v=60">
+</head>
+<body>
+
+<!-- Хэдер сайта -->
+
+<main class="home">
+
+	<!-- ===================== HERO ===================== -->
+	<section class="home-hero home-hero--intro">
+		<div class="container">
+			<div class="home-hero__head home-grid">
+				<h1 class="home-hero__title home-h1"><span class="home-hero__line">Ваша квартира.</span><br><span class="home-hero__line">Все решения <span class="home-accent">вместе.</span></span></h1>
+				<div class="home-hero__aside">
+					<p class="home-text-md home-muted">Подберём мебель и&nbsp;материалы, рассчитаем ремонт и&nbsp;организуем реализацию вашей квартиры. Персональный менеджер свяжет решения, закупки и&nbsp;работы в&nbsp;один проект&nbsp;— вы&nbsp;выбираете, насколько участвовать сами.</p>
+					<div class="home-btns">
+						<a href="#" class="home-btn home-btn--secondary">Найти свой интерьер</a>
+						<a href="#" class="home-btn home-btn--neutral">У&nbsp;меня есть дизайн-проект</a>
+					</div>
+				</div>
+			</div>
+
+			<div class="home-hero__media">
+				<img class="home-hero__img" src="../home/images/hero.png" alt="Девушка с планшетом на диване в светлой гостиной" width="2880" height="1920" fetchpriority="high">
+				<div class="home-hero__top">
+					<a href="#" class="home-video-pill" aria-label="Смотреть видео: как работает система">
+						<span class="home-video-pill__icon"><img src="home/icons/play-20.svg" alt="" width="20" height="20"></span>
+						Как работает система
+					</a>
+				</div>
+				<div class="home-hero__bottom">
+					<ul class="home-hero__steps">
+						<li class="home-hero__step">
+							<a href="#ch-idea" class="home-hero__step-link">
+								<span class="home-hero__step-title">Идея <span class="home-hero__step-icon" aria-hidden="true"></span></span>
+								<span class="home-hero__step-text">Выбираете будущий интерьер или&nbsp;загружаете свой дизайн-проект</span>
+							</a>
+						</li>
+						<li class="home-hero__step">
+							<a href="#ch-furnish" class="home-hero__step-link">
+								<span class="home-hero__step-title">Комплектация <span class="home-hero__step-icon" aria-hidden="true"></span></span>
+								<span class="home-hero__step-text">Мебель и&nbsp;материалы подбираются точно под&nbsp;ваш проект</span>
+							</a>
+						</li>
+						<li class="home-hero__step">
+							<a href="#ch-repair" class="home-hero__step-link">
+								<span class="home-hero__step-title">Ремонт <span class="home-hero__step-icon" aria-hidden="true"></span></span>
+								<span class="home-hero__step-text">Понятный состав работ, этапы и&nbsp;проверенные исполнители</span>
+							</a>
+						</li>
+						<li class="home-hero__step">
+							<a href="#ch-manage" class="home-hero__step-link">
+								<span class="home-hero__step-title">Управление <span class="home-hero__step-icon" aria-hidden="true"></span></span>
+								<span class="home-hero__step-text">Бюджет, сроки, решения и&nbsp;контроль&nbsp;— в&nbsp;одном месте</span>
+							</a>
+						</li>
+					</ul>
+					<a href="#" class="home-btn home-btn--accent home-btn--lg home-hero__cta">Хочу всё вместе</a>
+				</div>
+			</div>
+
+		</div>
+	</section>
+
+	<!-- ===================== С ЧЕГО НАЧНЁМ ===================== -->
+	<section class="home-section home-start">
+		<div class="container home-grid">
+			<div class="home-start__head">
+				<h2 class="home-h2">С&nbsp;чего начнём?</h2>
+				<p class="home-text-md home-muted">Выберите вашу ситуацию</p>
+			</div>
+			<div class="home-start__cards" data-home-tabs data-home-tabs-animate>
+				<div class="home-start__card is-active">
+					<button type="button" class="home-start__toggle" aria-expanded="true" aria-controls="home-start-1">
+						<span class="home-h3">В&nbsp;поиске идеи</span>
+						<span class="home-start__more">Подробнее</span>
+					</button>
+					<div class="home-start__body" id="home-start-1">
+						<p class="home-text-md home-muted"><strong class="home-start__lead">Начните с&nbsp;интерьера, в&nbsp;котором хочется жить.</strong> Сохраните понравившиеся идеи. Свяжем их&nbsp;с&nbsp;планировкой, материалами и&nbsp;бюджетом вашей квартиры.</p>
+						<a href="#" class="home-btn home-btn--secondary">Выбрать идеи</a>
+					</div>
+				</div>
+				<div class="home-start__card">
+					<button type="button" class="home-start__toggle" aria-expanded="false" aria-controls="home-start-2">
+						<span class="home-h3">Проект уже есть</span>
+						<span class="home-start__more">Подробнее</span>
+					</button>
+					<div class="home-start__body" id="home-start-2" hidden>
+						<p class="home-text-md home-muted"><strong class="home-start__lead">Продолжим с&nbsp;вашего дизайн-проекта.</strong> Подберём мебель и&nbsp;отделочные материалы под&nbsp;ваш дизайн-проект. Подготовим исходные данные для&nbsp;его реализации.</p>
+						<a href="#" class="home-btn home-btn--secondary">Подобрать комплектацию</a>
+					</div>
+				</div>
+				<div class="home-start__card">
+					<button type="button" class="home-start__toggle" aria-expanded="false" aria-controls="home-start-3">
+						<span class="home-h3">Нужны работы</span>
+						<span class="home-start__more">Подробнее</span>
+					</button>
+					<div class="home-start__body" id="home-start-3" hidden>
+						<p class="home-text-md home-muted"><strong class="home-start__lead">От&nbsp;предварительной сметы&nbsp;— к&nbsp;ремонту под&nbsp;контролем.</strong> Подберём технологии ремонта, рассчитаем смету и&nbsp;уточним её&nbsp;после замера. Проведём аукцион подрядчиков&nbsp;— вы&nbsp;сравните предложения и&nbsp;выберете исполнителя.</p>
+						<a href="#" class="home-btn home-btn--secondary">Посмотреть путь ремонта</a>
+					</div>
+				</div>
+				<div class="home-start__card">
+					<button type="button" class="home-start__toggle" aria-expanded="false" aria-controls="home-start-4">
+						<span class="home-h3">Выбираю наполнение</span>
+						<span class="home-start__more">Подробнее</span>
+					</button>
+					<div class="home-start__body" id="home-start-4" hidden>
+						<p class="home-text-md home-muted"><strong class="home-start__lead">Подберём всё необходимое для&nbsp;вашей квартиры.</strong> Кухня, мебель, отделочные материалы и&nbsp;сантехника&nbsp;— под&nbsp;выбранный интерьер или&nbsp;ваш дизайн-проект. Все позиции соберём в&nbsp;единую комплектацию.</p>
+						<a href="#" class="home-btn home-btn--secondary">Подобрать под&nbsp;мой проект</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ===================== КАК ЭТО РАБОТАЕТ ===================== -->
+	<section class="home-section home-section--pt0 home-how" id="home-how">
+		<div class="container home-grid">
+			<div class="home-heading home-how__heading">
+				<p class="home-eyebrow">Как это работает</p>
+				<h2 class="home-h2">Система, а&nbsp;не&nbsp;набор отдельных подрядчиков</h2>
+			</div>
+			<div class="home-how__media">
+				<button type="button" class="home-video home-how__video" aria-label="Смотреть видео: как из идеи получается готовая квартира">
+					<img class="home-video__img" src="../home/images/how-video.jpg" alt="" width="900" height="475" loading="lazy">
+					<span class="home-video__play"><img src="home/icons/play-20.svg" alt="" width="20" height="20"></span>
+				</button>
+				<p class="home-text-md home-muted">Короткое видео о&nbsp;том, как из&nbsp;сохранённой идеи получается проект квартиры, а&nbsp;из&nbsp;проекта&nbsp;— готовый результат</p>
+			</div>
+			<ol class="home-steps home-how__steps">
+				<li class="home-steps__item">
+					<span class="home-steps__num home-h3">01.</span>
+					<div class="home-steps__body">
+						<span class="home-steps__chapter">Идея</span>
+						<a href="#ch-idea" class="home-steps__title home-h3">Собираете идеи</a>
+						<p class="home-text-md home-muted">Сохраняете понравившиеся интерьеры и&nbsp;записываетесь в&nbsp;Центр. Можно прийти со&nbsp;своим дизайн-проектом.</p>
+					</div>
+				</li>
+				<li class="home-steps__item">
+					<span class="home-steps__num home-h3">02.</span>
+					<div class="home-steps__body">
+						<span class="home-steps__chapter">Комплектация</span>
+						<a href="#ch-furnish" class="home-steps__title home-h3">Подбираем решение в&nbsp;Центре</a>
+						<p class="home-text-md home-muted">К&nbsp;вашему приходу подберём мебель и&nbsp;отделочные материалы. В&nbsp;Центре посмотрите подборку вживую и&nbsp;определитесь с&nbsp;выбором.</p>
+					</div>
+				</li>
+				<li class="home-steps__item">
+					<span class="home-steps__num home-h3">03.</span>
+					<div class="home-steps__body">
+						<span class="home-steps__chapter">Ремонт</span>
+						<a href="#ch-repair" class="home-steps__title home-h3">Уточняем решения и&nbsp;бюджет</a>
+						<p class="home-text-md home-muted">Уточняем планировку и&nbsp;пожелания. Подбираем технологию ремонта. Согласуем решения и&nbsp;предварительную смету.</p>
+					</div>
+				</li>
+				<li class="home-steps__item">
+					<span class="home-steps__num home-h3">04.</span>
+					<div class="home-steps__body">
+						<span class="home-steps__chapter">Управление</span>
+						<a href="#ch-manage" class="home-steps__title home-h3">Реализуем и&nbsp;контролируем</a>
+						<p class="home-text-md home-muted">Выбираете подрядчика на&nbsp;аукционе. Следите за&nbsp;работами и&nbsp;принимаете этапы в&nbsp;личном кабинете.</p>
+					</div>
+				</li>
+			</ol>
+		</div>
+	</section>
+
+	<!-- ===================== ГЛАВА 01 · ИДЕЯ ===================== -->
+	<div class="home-chapter">
+		<!-- метка главы: липкая в пределах своей главы -->
+		<div class="home-chapter__sticky" id="ch-idea">
+			<div class="container">
+				<div class="home-chapter__bar">
+					<span class="home-chapter__num">01</span>
+					<span class="home-chapter__name">Идея</span>
+				</div>
+			</div>
+		</div>
+
+	<!-- ===================== ДИЗАЙН И ВДОХНОВЕНИЕ ===================== -->
+	<section class="home-section home-section--pt0 home-section--pb64 home-ideas" id="home-ideas">
+		<div class="container home-grid">
+			<div class="home-ideas__intro">
+				<div class="home-heading">
+					<p class="home-eyebrow">Дизайн и&nbsp;вдохновение</p>
+					<h2 class="home-h2">Сначала&nbsp;— интерьер, который вам нравится</h2>
+				</div>
+				<div class="home-ideas__text">
+					<p class="home-text-md home-muted">Сохраняйте идеи для&nbsp;разных комнат&nbsp;— из&nbsp;них складывается образ вашей будущей квартиры</p>
+					<a href="#" class="home-btn home-btn--secondary home-btn--lg">Смотреть все идеи интерьера</a>
+				</div>
+			</div>
+			<article class="home-concept home-ideas__main">
+				<div class="home-concept__media">
+					<img class="home-concept__img" src="../home/images/idea-sage.jpg" alt="Кухня-столовая: шалфейные фасады и терракотовые стулья" width="960" height="716" loading="lazy">
+					<button type="button" class="home-fav" aria-label="Добавить в избранное" aria-pressed="false" data-home-fav><img src="home/icons/heart-outline.svg" alt="" width="20" height="20"></button>
+				</div>
+				<div class="home-concept__info">
+					<div class="home-concept__palette-row">
+						<ul class="home-palette" aria-label="Палитра">
+							<li style="--c:#dad6c6"></li><li style="--c:#9ba38a"></li><li style="--c:#697b58"></li><li style="--c:#af674b"></li><li style="--c:#6f503e"></li>
+						</ul>
+						<span class="home-text-sm home-muted">Оливковый контур</span>
+					</div>
+					<div class="home-concept__text">
+						<h3 class="home-concept__title"><a href="#">Шалфей и&nbsp;терракота</a></h3>
+						<p class="home-text-sm home-muted">Кабинет, Минимализм</p>
+					</div>
+				</div>
+			</article>
+		</div>
+	</section>
+
+	<section class="home-section home-section--pt0 home-concepts">
+		<div class="container home-grid">
+			<article class="home-concept">
+				<div class="home-concept__media">
+					<img class="home-concept__img" src="../home/images/idea-graphite.jpg" alt="Гостиная в графитовых тонах" width="960" height="716" loading="lazy">
+					<button type="button" class="home-fav" aria-label="Добавить в избранное" aria-pressed="false" data-home-fav><img src="home/icons/heart-outline.svg" alt="" width="20" height="20"></button>
+				</div>
+				<div class="home-concept__info">
+					<div class="home-concept__palette-row">
+						<ul class="home-palette" aria-label="Палитра">
+							<li style="--c:#e1dbce"></li><li style="--c:#aaa79f"></li><li style="--c:#70716f"></li><li style="--c:#383c3d"></li><li style="--c:#252727"></li>
+						</ul>
+						<span class="home-text-sm home-muted">Графитовый ритм</span>
+					</div>
+					<div class="home-concept__text">
+						<h3 class="home-concept__title"><a href="#">Графитовая глубина</a></h3>
+						<p class="home-text-sm home-muted">Гостиная, Минимализм</p>
+					</div>
+				</div>
+			</article>
+			<article class="home-concept">
+				<div class="home-concept__media">
+					<img class="home-concept__img" src="../home/images/idea-blue.jpg" alt="Кабинет с синими стенами" width="960" height="716" loading="lazy">
+					<button type="button" class="home-fav" aria-label="Добавить в избранное" aria-pressed="false" data-home-fav><img src="home/icons/heart-outline.svg" alt="" width="20" height="20"></button>
+				</div>
+				<div class="home-concept__info">
+					<div class="home-concept__palette-row">
+						<ul class="home-palette" aria-label="Палитра">
+							<li style="--c:#e4dccd"></li><li style="--c:#8cacc5"></li><li style="--c:#355e91"></li><li style="--c:#203e69"></li><li style="--c:#aa7951"></li>
+						</ul>
+						<span class="home-text-sm home-muted">Кобальтовый акцент</span>
+					</div>
+					<div class="home-concept__text">
+						<h3 class="home-concept__title"><a href="#">Синяя резиденция</a></h3>
+						<p class="home-text-sm home-muted">Кабинет, Минимализм</p>
+					</div>
+				</div>
+			</article>
+			<article class="home-concept">
+				<div class="home-concept__media">
+					<img class="home-concept__img" src="../home/images/idea-wine.jpg" alt="Спальня в винных оттенках" width="733" height="1100" loading="lazy">
+					<button type="button" class="home-fav" aria-label="Добавить в избранное" aria-pressed="false" data-home-fav><img src="home/icons/heart-outline.svg" alt="" width="20" height="20"></button>
+				</div>
+				<div class="home-concept__info">
+					<div class="home-concept__palette-row">
+						<ul class="home-palette" aria-label="Палитра">
+							<li style="--c:#e6ded3"></li><li style="--c:#b49583"></li><li style="--c:#713245"></li><li style="--c:#491e32"></li><li style="--c:#584338"></li>
+						</ul>
+						<span class="home-text-sm home-muted">Винная глубина</span>
+					</div>
+					<div class="home-concept__text">
+						<h3 class="home-concept__title"><a href="#">Винная симфония</a></h3>
+						<p class="home-text-sm home-muted">Спальня, Неоклассика</p>
+					</div>
+				</div>
+			</article>
+		</div>
+	</section>
+
+	<section class="home-section home-section--pt0">
+		<div class="container">
+			<div class="home-plaque">
+				<div class="home-plaque__title">
+					<p class="home-eyebrow">Собственная дизайн-студия ZETTA HOME</p>
+					<h3 class="home-h3">Нужны изменения под&nbsp;вашу планировку?</h3>
+				</div>
+				<div class="home-plaque__body">
+					<p class="home-text-md home-muted">Стандартное решение можно подобрать автоматически. Для&nbsp;индивидуальной адаптации интерьера подключается дизайнер.</p>
+					<a href="#" class="home-btn home-btn--secondary home-btn--lg">Подробнее о&nbsp;студии</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ===================== ПОДБОРКА К ИНТЕРЬЕРУ ===================== -->
+	<section class="home-section home-section--gray home-picks">
+		<div class="container home-grid">
+			<div class="home-split-head">
+				<div class="home-heading">
+					<p class="home-eyebrow">От&nbsp;картинки&nbsp;— к&nbsp;конкретным решениям</p>
+					<h2 class="home-h2">Подборка точно к&nbsp;вашему интерьеру</h2>
+				</div>
+				<p class="home-split-head__text home-text-md home-muted">Выбираете интерьер, который нравится. Мы&nbsp;собираем к&nbsp;нему мебель, свет и&nbsp;отделку из&nbsp;нашего каталога&nbsp;— с&nbsp;учётом вашей планировки и&nbsp;бюджета. Предметы можно заменить, сохранив общий образ.</p>
+			</div>
+
+			<div class="home-picks__scene" data-home-picks data-home-picks-animate>
+				<img class="home-picks__img" src="../home/images/picks-room.png" alt="Гостиная в серых тонах с диваном, ковром и тумбой под ТВ" width="1898" height="1173" loading="lazy">
+				<!-- Координаты точек — центр точки в % от картинки -->
+				<button type="button" data-key="sofa" class="home-hotspot is-active" style="--x:36.19%;--y:60.19%" aria-pressed="true"
+					data-name="Прямой диван Creatica LennoxCollapseDream" data-price="68 600 ₽ / шт." data-img="../home/images/product-sofa.jpg" aria-label="Диван: посмотреть товар"></button>
+				<button type="button" data-key="side-table" class="home-hotspot" style="--x:12.69%;--y:75.86%" aria-pressed="false"
+					data-name="Приставной столик" data-price="8 490 ₽ / шт." data-img="../home/images/product-side-table.jpg" aria-label="Приставной столик: посмотреть товар"></button>
+				<button type="button" data-key="pendant" class="home-hotspot" style="--x:48.69%;--y:21.68%" aria-pressed="false"
+					data-name="Подвесной светильник" data-price="12 490 ₽ / шт." data-img="../home/images/product-pendant.jpg" aria-label="Подвесной светильник: посмотреть товар"></button>
+				<button type="button" data-key="armchair" class="home-hotspot" style="--x:56.81%;--y:50.04%" aria-pressed="false"
+					data-name="Кресло" data-price="32 900 ₽ / шт." data-img="../home/images/product-armchair.png" aria-label="Кресло: посмотреть товар"></button>
+				<button type="button" data-key="coffee-table" class="home-hotspot" style="--x:53.08%;--y:70.04%" aria-pressed="false"
+					data-name="Журнальный столик" data-price="17 900 ₽ / шт." data-img="../home/images/product-coffee-table.jpg" aria-label="Журнальный столик: посмотреть товар"></button>
+				<button type="button" data-key="rug" class="home-hotspot" style="--x:66.70%;--y:82.88%" aria-pressed="false"
+					data-name="Ковёр" data-price="14 900 ₽ / шт." data-img="../home/images/product-rug.jpg" aria-label="Ковёр: посмотреть товар"></button>
+				<button type="button" data-key="tv-stand" class="home-hotspot" style="--x:79.48%;--y:61.38%" aria-pressed="false"
+					data-name="Тумба под ТВ" data-price="24 900 ₽ / шт." data-img="../home/images/product-tv-stand.jpg" aria-label="Тумба под ТВ: посмотреть товар"></button>
+				<button type="button" data-key="flooring" class="home-hotspot" style="--x:86.57%;--y:87.05%" aria-pressed="false"
+					data-name="Напольное покрытие" data-price="3 490 ₽ / м²" data-img="../home/images/product-flooring.jpg" aria-label="Напольное покрытие: посмотреть товар"></button>
+				<p class="home-picks__hint">Нажмите на&nbsp;точки, чтобы посмотреть примеры товаров для&nbsp;этой подборки</p>
+			</div>
+
+			<div class="home-picks__product" data-home-picks-product aria-live="polite">
+				<div class="home-picks__product-img"><img src="../home/images/product-sofa.jpg" alt="" width="1024" height="1024" loading="lazy" data-field="img"></div>
+				<p class="home-text-md home-muted" data-field="price">68&nbsp;600&nbsp;₽ / шт.</p>
+				<p class="home-picks__product-name home-text-md" data-field="name">Прямой диван Creatica LennoxCollapseDream</p>
+				<div class="home-picks__product-btns">
+					<a href="#" class="home-btn home-btn--secondary home-btn--block">Подробнее о&nbsp;товаре</a>
+					<a href="#" class="home-btn home-btn--neutral home-btn--block">Похожие товары</a>
+				</div>
+				<p class="home-text-sm home-muted">Предметы могут отличаться от&nbsp;изображённых, точное исполнение и&nbsp;актуальную стоимость уточняем при&nbsp;подборе.</p>
+			</div>
+
+			<h3 class="home-picks__auto-title home-h3">Автоматический подбор&nbsp;— бесплатно</h3>
+			<p class="home-picks__auto-text home-text-md home-muted">По&nbsp;нашим референсам или&nbsp;вашему проекту система подбирает мебель и&nbsp;материалы, готовит предварительный расчёт и&nbsp;связанные технологии ремонта. Индивидуальная работа дизайнера заказывается отдельно.</p>
+
+			<ul class="home-picks__list">
+				<li><button type="button" class="home-mini is-active" data-key="sofa" aria-pressed="true" aria-label="Диван: показать на фото"><span class="home-mini__img"><img src="../home/images/product-sofa.jpg" alt="" width="1024" height="1024" loading="lazy"></span><span class="home-mini__text"><span class="home-mini__name">Диван</span><span class="home-muted">68&nbsp;600&nbsp;₽ / шт.</span></span></button></li>
+				<li><button type="button" class="home-mini" data-key="side-table" aria-pressed="false" aria-label="Приставной столик: показать на фото"><span class="home-mini__img"><img src="../home/images/product-side-table.jpg" alt="" width="1024" height="1024" loading="lazy"></span><span class="home-mini__text"><span class="home-mini__name">Приставной столик</span><span class="home-muted">8&nbsp;490&nbsp;₽ / шт.</span></span></button></li>
+				<li><button type="button" class="home-mini" data-key="rug" aria-pressed="false" aria-label="Ковёр: показать на фото"><span class="home-mini__img"><img src="../home/images/product-rug.jpg" alt="" width="1024" height="1024" loading="lazy"></span><span class="home-mini__text"><span class="home-mini__name">Ковёр</span><span class="home-muted">14&nbsp;900&nbsp;₽ / шт.</span></span></button></li>
+				<li><button type="button" class="home-mini" data-key="coffee-table" aria-pressed="false" aria-label="Журнальный столик: показать на фото"><span class="home-mini__img"><img src="../home/images/product-coffee-table.jpg" alt="" width="1024" height="1024" loading="lazy"></span><span class="home-mini__text"><span class="home-mini__name">Журнальный столик</span><span class="home-muted">17&nbsp;900&nbsp;₽ / шт.</span></span></button></li>
+				<li><button type="button" class="home-mini" data-key="flooring" aria-pressed="false" aria-label="Напольное покрытие: показать на фото"><span class="home-mini__img"><img src="../home/images/product-flooring.jpg" alt="" width="1024" height="1024" loading="lazy"></span><span class="home-mini__text"><span class="home-mini__name">Напольное покрытие</span><span class="home-muted">3&nbsp;490&nbsp;₽ / м²</span></span></button></li>
+				<li><button type="button" class="home-mini" data-key="armchair" aria-pressed="false" aria-label="Кресло: показать на фото"><span class="home-mini__img home-mini__img--cover"><img src="../home/images/product-armchair.png" alt="" width="1254" height="1254" loading="lazy"></span><span class="home-mini__text"><span class="home-mini__name">Кресло</span><span class="home-muted">32&nbsp;900&nbsp;₽ / шт.</span></span></button></li>
+				<li><button type="button" class="home-mini" data-key="tv-stand" aria-pressed="false" aria-label="Тумба под ТВ: показать на фото"><span class="home-mini__img"><img src="../home/images/product-tv-stand.jpg" alt="" width="1024" height="1024" loading="lazy"></span><span class="home-mini__text"><span class="home-mini__name">Тумба под&nbsp;ТВ</span><span class="home-muted">24&nbsp;900&nbsp;₽ / шт.</span></span></button></li>
+				<li><button type="button" class="home-mini" data-key="pendant" aria-pressed="false" aria-label="Подвесной светильник: показать на фото"><span class="home-mini__img"><img src="../home/images/product-pendant.jpg" alt="" width="1024" height="1024" loading="lazy"></span><span class="home-mini__text"><span class="home-mini__name">Подвесной светильник</span><span class="home-muted">12&nbsp;490&nbsp;₽ / шт.</span></span></button></li>
+			</ul>
+		</div>
+	</section>
+
+	</div><!-- /глава -->
+
+	<!-- ===================== ГЛАВА 02 · КОМПЛЕКТАЦИЯ ===================== -->
+	<div class="home-chapter home-chapter--spaced">
+		<!-- метка главы: липкая в пределах своей главы -->
+		<div class="home-chapter__sticky" id="ch-furnish">
+			<div class="container">
+				<div class="home-chapter__bar">
+					<span class="home-chapter__num">02</span>
+					<span class="home-chapter__name">Комплектация</span>
+				</div>
+			</div>
+		</div>
+
+	<!-- ===================== МЕБЕЛЬ И МАТЕРИАЛЫ ===================== -->
+	<section class="home-section home-section--pt0 home-furnish home-furnish--v2" id="home-furnish">
+		<div class="container home-grid">
+			<!-- v2 (вариант C): заголовок + призыв к подбору вместо отдельной плашки -->
+			<div class="home-furnish__intro">
+				<div class="home-heading">
+					<p class="home-eyebrow">Мебель и&nbsp;материалы</p>
+					<h2 class="home-h2">Мебель, материалы и&nbsp;аксессуары</h2>
+				</div>
+				<div class="home-furnish__cta">
+					<p class="home-text-md home-muted">Подберём мебель, кухню, отделочные материалы и&nbsp;сантехнику под&nbsp;выбранную концепцию или&nbsp;ваш дизайн-проект</p>
+					<a href="#" class="home-btn home-btn--accent home-btn--lg">Помочь с&nbsp;подбором</a>
+				</div>
+			</div>
+			<!-- v2: обёртка — на десктопе display:contents, на мобильном карусель -->
+			<div class="home-furnish__list">
+			<a href="/catalog/mebel_i_dekor/" class="home-category home-furnish__item home-furnish__item--1">
+				<span class="home-category__media"><img src="../home/images/furnish-furniture.jpg" alt="" width="1024" height="1024" loading="lazy"></span>
+				<span class="home-category__title home-h3">Мебель</span>
+				<span class="home-text-sm home-muted">Диваны, кровати, кухни, системы хранения, столы и&nbsp;стулья</span>
+			</a>
+			<a href="/catalog/finishnaya_otdelka/" class="home-category home-furnish__item home-furnish__item--2">
+				<span class="home-category__media"><img src="../home/images/furnish-finishing.jpg" alt="" width="1024" height="1024" loading="lazy"></span>
+				<span class="home-category__title home-h3">Отделочные материалы</span>
+				<span class="home-text-sm home-muted">Пол, стены, плитка и&nbsp;покрытия&nbsp;— по&nbsp;стилю и&nbsp;техническим требованиям</span>
+			</a>
+			<a href="#" class="home-category home-furnish__item home-furnish__item--3">
+				<span class="home-category__media"><img src="../home/images/furnish-decor.jpg" alt="" width="1024" height="1024" loading="lazy"></span>
+				<span class="home-category__title home-h3">Аксессуары и&nbsp;декор</span>
+				<span class="home-text-sm home-muted">Зеркала, текстиль и&nbsp;детали, которые завершают интерьер</span>
+			</a>
+			<a href="/catalog/santekhnika/" class="home-category home-furnish__item home-furnish__item--4">
+				<span class="home-category__media"><img src="../home/images/furnish-bath.jpg" alt="" width="1024" height="1024" loading="lazy"></span>
+				<span class="home-category__title home-h3">Сантехника и&nbsp;ванная</span>
+				<span class="home-text-sm home-muted">Сантехника, мебель, зеркала и&nbsp;комплектующие в&nbsp;едином решении</span>
+			</a>
+			</div>
+		</div>
+	</section>
+
+	<!-- ===================== ЦЕНТР ИНТЕРЬЕРНЫХ РЕШЕНИЙ ===================== -->
+	<section class="home-section home-section--pt0 home-center" id="home-center">
+		<div class="container home-grid">
+			<div class="home-split-head">
+				<div class="home-heading">
+					<p class="home-eyebrow">Центр интерьерных решений</p>
+					<h2 class="home-h2">За&nbsp;один визит&nbsp;— решения для&nbsp;вашей квартиры</h2>
+				</div>
+				<div class="home-split-head__text home-center__aside">
+					<p class="home-text-md home-muted">К&nbsp;встрече подготовим подборку под&nbsp;понравившиеся интерьеры или&nbsp;ваш дизайн-проект. В&nbsp;Центре посмотрите мебель и&nbsp;материалы вживую, сравните варианты с&nbsp;экспертами и&nbsp;определитесь с&nbsp;выбором.</p>
+					<div class="home-btns home-btns--wrap">
+						<a href="#" class="home-btn home-btn--accent">Записаться в&nbsp;Интерьерный центр</a>
+						<a href="#" class="home-btn home-btn--neutral">Подробнее о&nbsp;Центре</a>
+					</div>
+				</div>
+			</div>
+
+			<!-- v2: галерея — единая мозаика (на мобильном лента со снапом). Клик по фото — лайтбокс (подключим позже) -->
+			<div class="home-gallery" data-home-gallery data-total="33">
+				<div class="home-gallery__track">
+					<button type="button" class="home-gallery__item home-gallery__item--main" aria-label="Открыть фото 1 из 33"><img src="../home/images/center-main.jpg" alt="Шоурум Центра интерьерных решений: диваны и журнальные столики" width="1280" height="960" loading="lazy"></button>
+					<button type="button" class="home-gallery__item" aria-label="Открыть фото 2 из 33"><img src="../home/images/center-1.jpg" alt="Зона кухни и столовой в Центре" width="960" height="1280" loading="lazy"></button>
+					<button type="button" class="home-gallery__item" aria-label="Открыть фото 3 из 33"><img src="../home/images/center-2.jpg" alt="Стенд с образцами отделочных материалов" width="1280" height="960" loading="lazy"></button>
+					<button type="button" class="home-gallery__item" aria-label="Открыть фото 4 из 33"><img src="../home/images/center-3.jpg" alt="Образцы стеновых панелей" width="960" height="1280" loading="lazy"></button>
+					<button type="button" class="home-gallery__item" aria-label="Открыть фото 5 из 33"><img src="../home/images/center-4.jpg" alt="Стенд с образцами напольных покрытий" width="1280" height="960" loading="lazy"></button>
+				</div>
+				<button type="button" class="home-gallery__all" aria-label="Смотреть ещё 33 фото Центра">
+					<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="9" y="1" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="1" y="9" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="currentColor"/></svg>
+					Ещё 33
+				</button>
+				<span class="home-gallery__counter" aria-hidden="true"><span data-home-gallery-current>1</span> / 33</span>
+			</div>
+
+			<!-- v2: путь визита — До визита → В Центре → После визита -->
+			<div class="home-center__step home-center__step--1">
+				<p class="home-eyebrow home-center__stage">До&nbsp;визита</p>
+				<h3 class="home-h3">Подготовим подборку заранее</h3>
+				<p class="home-text-md home-muted">Изучим вашу задачу и&nbsp;соберём подборку под&nbsp;понравившиеся интерьеры или&nbsp;ваш дизайн-проект. Персональный менеджер выделит время для&nbsp;работы именно с&nbsp;вашей квартирой.</p>
+			</div>
+			<div class="home-center__step home-center__step--2">
+				<p class="home-eyebrow home-center__stage">В&nbsp;Центре</p>
+				<h3 class="home-h3">Посмотрите, сравните и&nbsp;выберите вживую</h3>
+				<p class="home-text-md home-muted">Пройдём по&nbsp;подборке, проверим сочетания мебели и&nbsp;материалов, обсудим технологию ремонта и&nbsp;бюджет. Эксперты по&nbsp;мебели, материалам и&nbsp;технологии ремонта помогут с&nbsp;выбором.</p>
+			</div>
+			<div class="home-center__step home-center__step--3">
+				<p class="home-eyebrow home-center__stage">После визита</p>
+				<h3 class="home-h3">Понятно, что выбрано и&nbsp;сколько это стоит</h3>
+				<div class="home-text-md home-muted">
+					<p>У&nbsp;вас на&nbsp;руках:</p>
+					<ol class="home-center__list">
+						<li>Подборка решений под&nbsp;вашу квартиру</li>
+						<li>Предварительная смета</li>
+						<li>Согласованный следующий шаг</li>
+					</ol>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="home-section home-section--pt0 home-visit" id="home-visit">
+		<div class="container home-grid">
+			<div class="home-visit__main">
+				<h3 class="home-h3">Как добраться</h3>
+				<!-- v2: контакты Центра -->
+				<dl class="home-place__info">
+					<div>
+						<dt>Адрес</dt>
+						<dd>Москва, Аминьевское шоссе,&nbsp;6<br>ТЦ «Квартал», 2&nbsp;этаж</dd>
+					</div>
+					<div>
+						<dt>Часы работы</dt>
+						<dd>Ежедневно 10:00–21:00</dd>
+					</div>
+					<div>
+						<dt>Телефон</dt>
+						<dd><a href="tel:+74992291915" class="home-place__phone">+7&nbsp;(499)&nbsp;229-19-15</a></dd>
+					</div>
+				</dl>
+				<a href="https://yandex.ru/maps/?rtext=~55.707196%2C37.456937&amp;rtt=auto" class="home-btn home-btn--secondary home-visit__route" target="_blank" rel="noopener">Построить маршрут</a>
+			</div>
+
+			<!-- v2: карта Центра -->
+			<div class="home-place__map" data-theme="light">
+				<!-- Карта OpenStreetMap (MapLibre GL + OpenFreeMap), инициализация в home/home-map.js -->
+				<div class="home-place__canvas" data-home-map data-lat="55.707196" data-lng="37.456937" data-zoom="14.6" data-logo="home/icons/logo-zetta-home.svg" role="region" aria-label="Карта: Центр интерьерных решений, Аминьевское шоссе, 6"></div>
+			</div>
+		</div>
+	</section>
+
+	</div><!-- /глава -->
+
+	<!-- ===================== ГЛАВА 03 · РЕМОНТ ===================== -->
+	<div class="home-chapter">
+		<!-- метка главы: липкая в пределах своей главы -->
+		<div class="home-chapter__sticky" id="ch-repair">
+			<div class="container">
+				<div class="home-chapter__bar">
+					<span class="home-chapter__num">03</span>
+					<span class="home-chapter__name">Ремонт</span>
+				</div>
+			</div>
+		</div>
+
+	<!-- ===================== БЮДЖЕТ (калькулятор, только верстка) ===================== -->
+	<section class="home-section home-section--pt0 home-budget" id="home-budget">
+		<div class="container home-grid">
+			<div class="home-split-head">
+				<div class="home-heading">
+					<p class="home-eyebrow">Бюджет до&nbsp;первого разговора</p>
+					<h2 class="home-h2">Поймите порядок цифр.<br>И&nbsp;что за&nbsp;ними стоит.</h2>
+				</div>
+				<p class="home-split-head__text home-text-md home-muted">Укажите площадь и&nbsp;количество комнат. Сравните три ценовых сегмента и&nbsp;состав расходов.</p>
+			</div>
+
+			<form class="home-calc" onsubmit="return false">
+				<div class="home-calc__params">
+					<fieldset class="home-options home-calc__state">
+						<legend class="home-options__label">Состояние квартиры</legend>
+						<label class="home-radio"><input type="radio" name="calc-state" value="new" checked><span class="home-radio__mark"></span>Новостройка без&nbsp;отделки</label>
+						<label class="home-radio"><input type="radio" name="calc-state" value="secondary"><span class="home-radio__mark"></span>Вторичное жильё</label>
+					</fieldset>
+					<div class="home-field home-calc__area">
+						<label class="home-options__label" for="calc-area">Площадь квартиры</label>
+						<div class="home-field__box">
+							<input class="home-field__input" id="calc-area" type="number" inputmode="numeric" min="1" value="50">
+							<span class="home-field__suffix">м²</span>
+						</div>
+					</div>
+					<fieldset class="home-options home-calc__rooms">
+						<legend class="home-options__label">Количество комнат</legend>
+						<label class="home-radio"><input type="radio" name="calc-rooms" value="0"><span class="home-radio__mark"></span>Студия</label>
+						<label class="home-radio"><input type="radio" name="calc-rooms" value="1"><span class="home-radio__mark"></span>1 комната</label>
+						<label class="home-radio"><input type="radio" name="calc-rooms" value="2" checked><span class="home-radio__mark"></span>2 комнаты</label>
+						<label class="home-radio"><input type="radio" name="calc-rooms" value="3"><span class="home-radio__mark"></span>3 комнаты</label>
+						<label class="home-radio"><input type="radio" name="calc-rooms" value="4"><span class="home-radio__mark"></span>4 комнаты</label>
+					</fieldset>
+					<fieldset class="home-options home-calc__scope">
+						<legend class="home-options__label">Что нужно рассчитать</legend>
+						<label class="home-radio"><input type="radio" name="calc-scope" value="all" checked><span class="home-radio__mark"></span>Работы, мебель и&nbsp;отделочные материалы</label>
+						<label class="home-radio"><input type="radio" name="calc-scope" value="works"><span class="home-radio__mark"></span>Ремонтные работы</label>
+						<label class="home-radio"><input type="radio" name="calc-scope" value="goods"><span class="home-radio__mark"></span>Мебель и&nbsp;отделочные материалы</label>
+					</fieldset>
+					<p class="home-calc__note home-text-sm home-muted">За&nbsp;основу взята типовая планировка для&nbsp;выбранной площади и&nbsp;количества комнат.<br>Расчёт включает выбранные категории по&nbsp;минимальным ценам в&nbsp;выбранном сегменте.</p>
+				</div>
+
+				<div class="home-calc__result">
+					<div class="home-calc__top">
+						<fieldset class="home-segment">
+							<legend class="home-visually-hidden">Ценовой сегмент</legend>
+							<label><input type="radio" name="calc-segment" value="base" checked><span>Базовый</span></label>
+							<label><input type="radio" name="calc-segment" value="optimal"><span>Оптимальный</span></label>
+							<label><input type="radio" name="calc-segment" value="comfort"><span>Комфортный</span></label>
+						</fieldset>
+						<dl class="home-calc__rows">
+							<div><dt>Работы</dt><dd>1&nbsp;068&nbsp;000&nbsp;₽</dd></div>
+							<div><dt>Отделочные материалы</dt><dd>1&nbsp;176&nbsp;000&nbsp;₽</dd></div>
+							<div><dt>Мебель</dt><dd>1&nbsp;171&nbsp;000&nbsp;₽</dd></div>
+						</dl>
+						<p class="home-calc__total">от&nbsp;3&nbsp;415&nbsp;000&nbsp;₽</p>
+					</div>
+					<div class="home-calc__bottom">
+						<p class="home-text-sm home-muted">Реальные цены на&nbsp;работы и&nbsp;позиции каталога ещё не&nbsp;подключены, это не&nbsp;смета и&nbsp;не&nbsp;предложение цены. Состав и&nbsp;стоимость уточняются под&nbsp;вашу квартиру.</p>
+						<div class="home-calc__btns">
+							<a href="#" class="home-btn home-btn--accent home-btn--block">Уточнить бюджет в&nbsp;Центре</a>
+							<a href="#" class="home-btn home-btn--neutral home-btn--block">Смотреть квартиры со&nbsp;сметами</a>
+						</div>
+					</div>
+				</div>
+			</form>
+		</div>
+	</section>
+
+	<!-- ===================== РЕМОНТ И ИСПОЛНИТЕЛИ ===================== -->
+	<section class="home-section home-section--gray home-repair home-repair--v2" id="home-repair">
+		<div class="container home-grid">
+			<!-- v2: шапка без фото — заголовок слева, текст справа -->
+			<div class="home-split-head">
+				<div class="home-heading">
+					<p class="home-eyebrow">Ремонт и&nbsp;исполнители</p>
+					<h2 class="home-h2">Одинаковая задача. Сопоставимые предложения.</h2>
+				</div>
+				<p class="home-split-head__text home-text-md home-muted">Подбираем технологию ремонта по&nbsp;вашему брифу и&nbsp;выбранным материалам. На&nbsp;основе планировки или&nbsp;замера готовим цифровой паспорт ремонта&nbsp;— единое задание, по&nbsp;которому подрядчики рассчитывают стоимость и&nbsp;выполняют работы.</p>
+			</div>
+
+			<!-- v2: сравнение — колонка «С ZETTA HOME» единой белой панелью -->
+			<div class="home-vs" role="table" aria-label="Самостоятельно или с ZETTA HOME">
+				<div class="home-vs__row home-vs__row--head" role="row">
+					<span class="home-vs__label" role="columnheader"><span class="home-visually-hidden">Критерий</span></span>
+					<div class="home-vs__self" role="columnheader">
+						<span class="home-h3">Самостоятельно</span>
+						<span class="home-text-sm home-muted">Десятки встреч и&nbsp;звонков с&nbsp;разными людьми</span>
+					</div>
+					<div class="home-vs__zetta" role="columnheader">
+						<img class="home-vs__logo" src="home/icons/logo-zetta-home-dark.svg" alt="С ZETTA HOME" width="250" height="42">
+						<span class="home-text-sm home-accent">Один бриф</span>
+					</div>
+				</div>
+				<div class="home-vs__row" role="row">
+					<span class="home-vs__label" role="rowheader">Технология</span>
+					<p class="home-vs__self" role="cell">С&nbsp;каждым исполнителем заново обсуждаете материалы и&nbsp;способы работ. Ошибку в&nbsp;технологии заметите уже после ремонта.</p>
+					<p class="home-vs__zetta" role="cell">Технология зафиксирована в&nbsp;паспорте ремонта. Согласовывать нечего.</p>
+				</div>
+				<div class="home-vs__row" role="row">
+					<span class="home-vs__label" role="rowheader">Приёмка</span>
+					<p class="home-vs__self" role="cell">Сами решаете, принимать ли работу, без&nbsp;понимания нормативов</p>
+					<p class="home-vs__zetta" role="cell">Ремонт принимается по&nbsp;этапам, можно подключить «Адвоката качества»</p>
+				</div>
+				<div class="home-vs__row" role="row">
+					<span class="home-vs__label" role="rowheader">Сметы</span>
+					<p class="home-vs__self" role="cell">Получаете сметы с&nbsp;разным составом и&nbsp;разбираетесь, что где учтено и&nbsp;чего не&nbsp;хватает</p>
+					<p class="home-vs__zetta" role="cell">Состав работ одинаковый. Сравниваете только цену и&nbsp;сроки.</p>
+				</div>
+				<div class="home-vs__row home-vs__row--last" role="row">
+					<span class="home-vs__label" role="rowheader">Ответственность</span>
+					<p class="home-vs__self" role="cell">Сами делите работы между бригадами и&nbsp;стыкуете их. Если одна испортила работу другой, разбираетесь сами.</p>
+					<p class="home-vs__zetta" role="cell">Один договор и&nbsp;одна компания, которая отвечает за&nbsp;весь результат</p>
+				</div>
+			</div>
+
+			<!-- v2: аукцион по сетке таблицы — надзаголовок 1–2 (как подписи строк), текст 3–7, пример 8–12 (под колонкой ZETTA) -->
+			<p class="home-eyebrow home-auction__eyebrow">Как выбирается подрядчик</p>
+			<div class="home-auction home-auction--v2">
+				<h3 class="home-h3">Аукцион подрядчиков</h3>
+				<p class="home-text-md home-muted">Стоимость рассчитывается по&nbsp;единому заданию и&nbsp;прайсам на&nbsp;стандартные работы. На&nbsp;аукционе подрядчики могут предложить скидку.</p>
+				<div class="home-auction__passport">
+					<span class="home-auction__badge">ЦПР</span>
+					<div>
+						<p class="home-auction__passport-title">Цифровой паспорт ремонта</p>
+						<p class="home-text-md home-muted">Одна технология и&nbsp;состав работ для&nbsp;всех участников</p>
+					</div>
+				</div>
+				<a href="#" class="home-btn home-btn--secondary">Что входит в&nbsp;ЦПР</a>
+			</div>
+			<div class="home-offers home-offers--v2 home-window">
+				<p class="home-eyebrow">Пример</p>
+					<fieldset class="home-offers__list">
+						<legend class="home-visually-hidden">Пример предложений подрядчиков</legend>
+						<label class="home-offer">
+							<input type="radio" name="offer" value="a"><span class="home-radio__mark"></span>
+							<span class="home-offer__name">Компания А</span>
+							<span class="home-offer__meta"><span class="home-muted">5,5&nbsp;месяца</span><span>2,48&nbsp;млн ₽</span></span>
+						</label>
+						<label class="home-offer">
+							<input type="radio" name="offer" value="b" checked><span class="home-radio__mark"></span>
+							<span class="home-offer__name">Компания Б</span>
+							<span class="home-offer__meta"><span class="home-muted">5&nbsp;месяцев</span><span>2,35&nbsp;млн ₽</span></span>
+						</label>
+						<label class="home-offer">
+							<input type="radio" name="offer" value="c"><span class="home-radio__mark"></span>
+							<span class="home-offer__name">Компания В</span>
+							<span class="home-offer__meta"><span class="home-muted">4,5&nbsp;месяца</span><span>2,61&nbsp;млн ₽</span></span>
+						</label>
+					</fieldset>
+				<p class="home-text-sm home-muted">Все предложения&nbsp;— на&nbsp;полный объём ремонта.</p>
+			</div>
+		</div>
+	</section>
+
+	</div><!-- /глава -->
+
+	<!-- ===================== ГЛАВА 04 · УПРАВЛЕНИЕ ===================== -->
+	<div class="home-chapter home-chapter--dark home-chapter--spaced" data-home-dots>
+		<div class="home-dots" aria-hidden="true"></div>
+		<!-- метка главы: липкая в пределах своей главы -->
+		<div class="home-chapter__sticky" id="ch-manage">
+			<div class="container">
+				<div class="home-chapter__bar">
+					<span class="home-chapter__num">04</span>
+					<span class="home-chapter__name">Управление</span>
+				</div>
+			</div>
+		</div>
+
+	<!-- ===================== ЛИЧНЫЙ КАБИНЕТ ===================== -->
+	<section class="home-section home-section--pt0 home-manage home-manage--v2 home-manage--dark" id="home-manage">
+		<div class="container">
+			<div class="home-manage__inner home-grid">
+				<div class="home-manage__text">
+					<div class="home-heading">
+						<p class="home-eyebrow">Управление проектом</p>
+						<h2 class="home-h2">Личный кабинет.<br>Весь проект перед вами.</h2>
+					</div>
+					<div class="home-manage__body">
+						<p class="home-text-md home-muted">Сроки, закупки, документы и&nbsp;ход ремонта&nbsp;— в&nbsp;одном месте</p>
+						<ul class="home-features">
+							<li class="home-features__item"><span class="home-features__icon home-features__icon--calendar" aria-hidden="true"></span><span class="home-features__text"><strong>Понятно, что и&nbsp;когда происходит</strong><span class="home-muted">Этапы проекта, сроки закупок и&nbsp;ближайшие действия.</span></span></li>
+							<li class="home-features__item"><span class="home-features__icon home-features__icon--folder-open" aria-hidden="true"></span><span class="home-features__text"><strong>Всё нужное под&nbsp;рукой</strong><span class="home-muted">Документы, история заказов и&nbsp;фотографии каждого этапа ремонта.</span></span></li>
+							<li class="home-features__item"><span class="home-features__icon home-features__icon--cloud-check" aria-hidden="true"></span><span class="home-features__text"><strong>Согласования прямо в&nbsp;кабинете</strong><span class="home-muted">Принимайте этапы ремонта и&nbsp;подписывайте документы онлайн.</span></span></li>
+						</ul>
+					</div>
+				</div>
+				<figure class="home-manage__demo">
+					<!-- Демо интерфейса ЛК: вкладки переключаются (home.js, data-home-lk), кнопки внутри — иллюстрация -->
+					<div class="home-lk home-window" data-home-lk>
+						<div class="home-lk__head">
+							<span class="home-h3">Моя квартира</span>
+							<span class="home-lk__badge">Идёт ремонт</span>
+						</div>
+						<div class="home-lk__tabs" role="tablist" aria-label="Разделы личного кабинета">
+							<button type="button" class="home-lk__tab is-active" role="tab" aria-selected="true" aria-controls="lk-progress" id="lk-tab-progress">Ход проекта</button>
+							<button type="button" class="home-lk__tab" role="tab" aria-selected="false" aria-controls="lk-docs" id="lk-tab-docs" tabindex="-1">Документы</button>
+							<button type="button" class="home-lk__tab" role="tab" aria-selected="false" aria-controls="lk-orders" id="lk-tab-orders" tabindex="-1">Заказы</button>
+						</div>
+						<div class="home-lk__panels">
+							<!-- Ход проекта -->
+							<div class="home-lk__panel" id="lk-progress" role="tabpanel" aria-labelledby="lk-tab-progress">
+								<ol class="home-lk__stages" aria-label="Этапы ремонта">
+									<li class="home-lk__stage is-done"><svg class="home-lk__check" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.6 9.5 3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Демонтаж<span class="home-visually-hidden"> — завершён</span></li>
+									<li class="home-lk__stage is-done"><svg class="home-lk__check" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.6 9.5 3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Электрика<span class="home-visually-hidden"> — завершён</span></li>
+									<li class="home-lk__stage is-current" aria-current="step"><span class="home-lk__pulse" aria-hidden="true"></span>Подготовка стен</li>
+									<li class="home-lk__stage">Чистовая отделка</li>
+								</ol>
+								<div class="home-lk__message">
+									<p class="home-lk__title">Подготовка стен завершена</p>
+									<p class="home-text-sm home-muted">Подрядчик загрузил фотографии этапа. Посмотрите результат перед&nbsp;приёмкой.</p>
+									<!-- TODO: заменить на реальные фото этапа -->
+									<div class="home-lk__photos">
+										<span class="home-lk__photo"><img src="../home/images/repair-workers.png" alt="" width="1536" height="1024" loading="lazy" style="object-position: 20% 40%"></span>
+										<span class="home-lk__photo"><img src="../home/images/repair-workers.png" alt="" width="1536" height="1024" loading="lazy" style="object-position: 55% 60%"></span>
+									</div>
+									<div class="home-btns home-lk__btns">
+										<span class="home-btn home-btn--accent home-btn--sm">Принять этап</span>
+										<span class="home-btn home-btn--neutral home-btn--sm">Все фото</span>
+									</div>
+								</div>
+							</div>
+							<!-- Документы -->
+							<div class="home-lk__panel" id="lk-docs" role="tabpanel" aria-labelledby="lk-tab-docs" hidden>
+								<ul class="home-lk__list">
+									<li><span class="home-lk__item-name">Договор<span class="home-text-sm home-muted">Один договор на&nbsp;весь проект</span></span><span class="home-lk__status is-ok">Подписан</span></li>
+									<li><span class="home-lk__item-name">Цифровой паспорт ремонта<span class="home-text-sm home-muted">Технология и&nbsp;состав работ</span></span><span class="home-lk__status is-ok">Подписан</span></li>
+									<li><span class="home-lk__item-name">Акт приёмки этапа 2<span class="home-text-sm home-muted">Электрика</span></span><span class="home-lk__status is-ok">Подписан</span></li>
+									<li><span class="home-lk__item-name">Акт приёмки этапа 3<span class="home-text-sm home-muted">Подготовка стен</span></span><span class="home-lk__status is-wait">Ждёт подписи</span></li>
+								</ul>
+							</div>
+							<!-- Заказы -->
+							<div class="home-lk__panel" id="lk-orders" role="tabpanel" aria-labelledby="lk-tab-orders" hidden>
+								<ul class="home-lk__list">
+									<li><span class="home-lk__thumb"><img src="../home/images/product-sofa.jpg" alt="" width="1024" height="1024" loading="lazy"></span><span class="home-lk__item-name">Прямой диван Creatica<span class="home-text-sm home-muted">Гостиная</span></span><span class="home-lk__status is-ok">Доставлено</span></li>
+									<li><span class="home-lk__thumb"><img src="../home/images/product-armchair.png" alt="" width="1254" height="1254" loading="lazy"></span><span class="home-lk__item-name">Кресло<span class="home-text-sm home-muted">Кабинет</span></span><span class="home-lk__status is-way">В&nbsp;пути</span></li>
+									<li><span class="home-lk__thumb"><img src="../home/images/product-pendant.jpg" alt="" width="1024" height="1024" loading="lazy"></span><span class="home-lk__item-name">Подвесной светильник<span class="home-text-sm home-muted">Гостиная</span></span><span class="home-lk__status is-way">В&nbsp;пути</span></li>
+								</ul>
+							</div>
+						</div>
+					</div>
+					<figcaption class="home-text-sm home-muted">Пример механики личного кабинета</figcaption>
+				</figure>
+			</div>
+		</div>
+	</section>
+
+	</div><!-- /глава -->
+
+	<!-- ===================== О КОМПАНИИ ===================== -->
+	<section class="home-section home-about home-about--v2">
+		<div class="container home-grid">
+			<!-- v2: «лицо + рассказ» — видео руководителя слева (1–5), весь текст одной колонкой справа (7–12) -->
+			<div class="home-about2__media">
+				<button type="button" class="home-about2__video" aria-label="Смотреть обращение руководителя ZETTA HOME">
+					<img class="home-about2__img" src="../home/images/zetta-video.jpg" alt="" width="720" height="1280" loading="lazy">
+					<span class="home-about2__overlay">
+						<span class="home-about2__person">
+							<span class="home-about2__name">Валерий Наврузбеков</span>
+							<span class="home-about2__role">Руководитель ZETTA HOME</span>
+						</span>
+						<span class="home-video-pill home-about2__pill"><span class="home-video-pill__icon"><img src="home/icons/play-20.svg" alt="" width="20" height="20"></span>Смотреть обращение</span>
+					</span>
+				</button>
+			</div>
+
+			<div class="home-about2__content">
+				<div class="home-heading">
+					<p class="home-eyebrow">Кто стоит за&nbsp;ZETTA HOME</p>
+					<h2 class="home-h2">За&nbsp;системой&nbsp;— опыт ZETTA</h2>
+				</div>
+				<p class="home-text-md home-muted">В&nbsp;основе ZETTA HOME&nbsp;— опыт компании ZETTA в&nbsp;кухнях и&nbsp;корпусной мебели. Этот опыт помогает смотреть на&nbsp;мебель и&nbsp;материалы как на&nbsp;части одного интерьера. Развиваем его в&nbsp;систему, которая связывает идеи для&nbsp;интерьера, подбор мебели и&nbsp;материалов, ремонт и&nbsp;управление проектом квартиры.</p>
+				<p class="home-about2__fact">
+					<span class="home-about2__value">25<span class="home-accent">+</span></span>
+					<span class="home-about2__fact-text">лет опыта ZETTA в&nbsp;кухнях и&nbsp;корпусной мебели</span>
+				</p>
+				<p class="home-about2__studio home-text-md home-muted">Индивидуальные планировки и&nbsp;интерьеры <a href="#" class="home-link">разрабатывает наша дизайн-студия.</a></p>
+				<p class="home-about2__note home-text-sm home-muted">За&nbsp;ремонтные работы отвечает выбранный исполнитель. Подбор, координация и&nbsp;контроль входят в&nbsp;проект в&nbsp;согласованном объёме.</p>
+				<a href="/o-kompanii/" class="home-btn home-btn--secondary">О&nbsp;компании и&nbsp;системе</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="home-section home-section--pt0">
+		<div class="container">
+			<div class="home-plaque">
+				<div class="home-plaque__title">
+					<p class="home-eyebrow">Дополнительные платные услуги</p>
+					<h3 class="home-h3">Больше помощи&nbsp;— под&nbsp;вашу задачу</h3>
+				</div>
+				<div class="home-plaque__body">
+					<p class="home-text-md home-muted">Индивидуальный дизайн-проект, «Адвокат качества» и&nbsp;генподряд можно заказать отдельно. Состав, условия и&nbsp;стоимость согласуем до&nbsp;начала оказания услуг.</p>
+					<a href="#" class="home-btn home-btn--accent home-btn--lg">Обсудить услуги</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ===================== FAQ ===================== -->
+	<section class="home-section home-section--gray home-faq home-faq--v2">
+		<div class="container home-grid">
+			<div class="home-faq__intro">
+				<div class="home-faq__text">
+					<div class="home-heading">
+						<p class="home-eyebrow">Перед первым шагом</p>
+						<h2 class="home-h2">Остались вопросы?</h2>
+					</div>
+					<p class="home-text-md home-muted">Не&nbsp;нашли ответ? Позвоните нам по&nbsp;телефону:<br><a href="tel:+74992291915" class="home-faq__phone">+7&nbsp;(499)&nbsp;229-19-15</a>, ежедневно 10:00–21:00</p>
+				</div>
+			</div>
+			<div class="home-faq__list home-faq__list--v2" data-home-faq>
+				<!-- TODO: тексты ответов -->
+				<details class="home-faq__item" open><summary>Обязательно заказывать весь проект?</summary><div class="home-faq__answer">Текст ответа.</div></details>
+				<details class="home-faq__item"><summary>Можно прийти со&nbsp;своим дизайн-проектом?</summary><div class="home-faq__answer">Текст ответа.</div></details>
+				<details class="home-faq__item"><summary>Интерьер из&nbsp;каталога&nbsp;— готовый дизайн-проект?</summary><div class="home-faq__answer">Текст ответа.</div></details>
+				<details class="home-faq__item"><summary>Чем предварительная смета отличается от&nbsp;сметы после замера?</summary><div class="home-faq__answer">Текст ответа.</div></details>
+				<details class="home-faq__item"><summary>Как сравниваются предложения подрядчиков?</summary><div class="home-faq__answer">Текст ответа.</div></details>
+				<details class="home-faq__item"><summary>Кто принимает этапы ремонта?</summary><div class="home-faq__answer">Текст ответа.</div></details>
+				<details class="home-faq__item"><summary>Какие услуги оплачиваются отдельно?</summary><div class="home-faq__answer">Текст ответа.</div></details>
+				<details class="home-faq__item"><summary>Что происходит, если меняется объём работ?</summary><div class="home-faq__answer">Текст ответа.</div></details>
+				<details class="home-faq__item"><summary>Что подготовить к&nbsp;встрече?</summary><div class="home-faq__answer">Текст ответа.</div></details>
+			</div>
+		</div>
+	</section>
+
+	<!-- ===================== ФИНАЛЬНЫЙ CTA (v2): акцентный фон, пятна света следуют за курсором ===================== -->
+	<!-- Финальный CTA: точечная сетка, подсвечивается под курсором (home.js, data-home-dots) -->
+	<section class="home-section home-final" data-home-dots>
+		<div class="home-dots" aria-hidden="true"></div>
+		<div class="container home-grid">
+			<div class="home-final__text">
+				<p class="home-eyebrow">Начните с&nbsp;вашей квартиры</p>
+				<h2 class="home-final__title">Одна задача сегодня. Целый интерьер&nbsp;— дальше.</h2>
+				<p class="home-text-md">Расскажите, что у&nbsp;вас уже есть и&nbsp;что нужно решить. Начнём с&nbsp;подходящего вам шага.</p>
+			</div>
+			<div class="home-final__actions">
+				<a href="#" class="home-final__btn home-final__btn--primary">Обсудить мой проект <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+				<a href="#" class="home-final__btn home-final__btn--dark">Сначала посмотреть идеи <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+			</div>
+		</div>
+	</section>
+
+</main>
+
+<!-- Футер сайта -->
+
+<script src="home/home.js?v=13" defer></script>
+<script src="home/home-map.js?v=11" defer></script>
+<script src="home/home-reveal.js?v=6" defer></script>
+</body>
+</html>
