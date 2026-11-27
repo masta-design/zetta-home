@@ -29,7 +29,8 @@ home/icons/         — svg-иконки
 preview/preview.css — ТОЛЬКО для превью: копия глобальных правил шаблона fresh-house
 ```
 
-Локально: `python -m http.server 8090` в корне и открыть http://localhost:8090.
+Локально: `python preview/serve.py 8090` в корне и открыть http://localhost:8090
+(свой сервер с поддержкой Range-запросов — без них в Chrome не перематывается видео; `python -m http.server` их не умеет).
 
 ## Карта Центра
 

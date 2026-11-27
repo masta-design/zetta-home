@@ -16,18 +16,17 @@
 	var SELECTORS = [
 		// хиро анимируется отдельно — CSS-интро .home-hero--intro
 		'.home-start__head', '.home-start__cards',
-		'.home-how__heading', '.home-how__media', '.home-how__steps',
-		'.home-ideas__intro', '.home-ideas__main', '.home-concepts .home-concept',
+		'.home-how__heading', '.home-how__lead', '.home-how__media', '.home-how__steps',
+		'.home-ideas__intro', '.home-ideas__main', '.home-concepts__title', '.home-concepts .home-concept', '.home-concepts__more',
 		'.home-plaque',
 		'.home-split-head',
-		'.home-picks__scene', '.home-picks__product', '.home-picks__list',
+		'.home-picks__scene', '.home-picks__product', '.home-picks__list', '.home-picks__auto-title', '.home-picks__auto-text',
 		'.home-furnish__intro', '.home-furnish .home-category',
 		'.home-gallery', '.home-center__step',
-		'.home-visit__main', '.home-place__map',
-		'.home-calc',
-		'.home-vs', '.home-auction', '.home-offers',
+		'.home-calc__params', '.home-calc__result', // калькулятор — два острова, появляются каскадом
+		'.home-contractor__media', '.home-offers', '.home-vs',
 		'.home-manage__text', '.home-manage__demo',
-		'.home-about__fact', '.home-about__text', '.home-about__person', '.home-about2__media', '.home-about2__content',
+		'.home-about2__media', '.home-about2__content',
 		'.home-faq__intro', '.home-faq__list', '.home-final__text', '.home-final__actions'
 	];
 
@@ -61,7 +60,8 @@
 		el.classList.add('is-revealed');
 		var done = false;
 		function end(e) {
-			if (done || (e && e.target !== el)) return;
+			// ждём именно подъём (transform, 1.1 с) — он длиннее прозрачности и расфокуса (0.9 с), иначе в конце был бы микрорывок
+			if (done || (e && (e.target !== el || e.propertyName !== 'transform'))) return;
 			done = true;
 			el.removeEventListener('transitionend', end);
 			finish(el);
