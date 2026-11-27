@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../preview/preview.css">
 <link rel="stylesheet" href="home/home.css?v=2">
 <!-- дополнения и переопределения поверх базового home.css -->
-<link rel="stylesheet" href="home/home-v2.css?v=153">
+<link rel="stylesheet" href="home/home-v2.css?v=154">
 <!-- до первой отрисовки прячем всё ниже хиро, пока home-reveal.js не расставит анимацию появления (иначе на больших экранах
      первый блок под хиро мелькает: виден → скрыт → проявляется). Страховка: через 3 с класс снимается в любом случае -->
 <script>(function(d){d.classList.add('home-reveal-pending');setTimeout(function(){d.classList.remove('home-reveal-pending');},3000);})(document.documentElement);</script>
@@ -402,11 +402,12 @@
 	<section class="home-section home-section--pt0 home-furnish home-furnish--v2" id="home-furnish">
 		<div class="container home-grid">
 			<!-- заголовок; ниже 2 крупные карточки (Кухни, Мебель) и 3 поменьше; в конце — плашка с призывом к подбору -->
-			<div class="home-furnish__intro">
+			<div class="home-split-head home-furnish__intro">
 				<div class="home-heading">
 					<p class="home-eyebrow">Мебель и&nbsp;материалы</p>
 					<h2 class="home-h2">Мебель, материалы и&nbsp;аксессуары</h2>
 				</div>
+				<p class="home-split-head__text home-text-md home-muted">Выбирайте отдельную категорию или&nbsp;собирайте весь интерьер в&nbsp;одной логике.</p>
 			</div>
 			<!-- v2: обёртка — на десктопе display:contents, на мобильном карусель -->
 			<div class="home-furnish__list">

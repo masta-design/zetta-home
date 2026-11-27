@@ -1247,15 +1247,12 @@
 
 .home-furnish--v2 .home-grid { row-gap: 48px; }
 /* отступ до плашки — обычный отступ секции, как у «Дизайн и вдохновение» перед своей плашкой */
+/* шапка как в других секциях: заголовок слева, текст справа (home-split-head); свой нижний отступ не нужен — его даёт row-gap */
 .home-furnish__intro {
 	grid-column: 1 / -1;
 	grid-row: 1;
-	display: flex;
-	align-items: flex-end;
-	justify-content: space-between;
-	gap: 32px var(--home-gap);
+	padding-bottom: 0;
 }
-.home-furnish__intro > .home-heading { max-width: 640px; }
 .home-furnish__cta {
 	flex: 0 1 400px;
 	display: flex;
@@ -1306,7 +1303,6 @@
 	.home-place__map { min-height: 360px; }
 
 	.home-furnish--v2 .home-grid { row-gap: 32px; }
-	.home-furnish__intro { flex-direction: column; align-items: flex-start; gap: 24px; }
 	.home-furnish__cta { flex: none; }
 	.home-furnish--v2 .home-furnish__item--kitchen .home-category__media,
 	.home-furnish--v2 .home-furnish__item--1 .home-category__media { height: 320px; }
